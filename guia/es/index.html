@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>7 pruebas para cualquier IA: el mismo pedido para un agente, un chat o una persona</title>
 <meta name="description" content="Siete prompts de prueba listos (página de ventas, panel, presentación, explicativo, editor de fotos, juego 3D y central de agentes) en tres formatos: agente con carpeta, ventana de chat como Agnes o ChatGPT y briefing sin IA. Con datos, respuestas correctas y evaluador por script.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -84,7 +85,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -110,12 +111,12 @@
   .dificil{margin:14px 0;padding:12px 14px;border-left:3px solid var(--amb);background:var(--bg2);border-radius:0 10px 10px 0;font-size:.95rem}
   .abas{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
   .aba{font:600 .85rem Sora,sans-serif;background:var(--bg2);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:.45em .95em;cursor:pointer}
-  .aba.on{background:var(--amb);color:#1a1206;border-color:var(--amb)}
+  .aba.on{background:var(--amb);color:#0a0a14;border-color:var(--amb)}
   .painel{display:none;position:relative}
   .painel.on{display:block}
   .painel .quem{font-size:.85rem;margin:.2em 0 .5em}
   pre.prompt{white-space:pre-wrap;word-break:break-word;max-height:360px;font-size:.82rem}
-  .copiar{position:absolute;right:10px;top:34px;font:600 .8rem Sora,sans-serif;background:var(--amb);color:#1a1206;border:0;border-radius:8px;padding:.45em .8em;cursor:pointer;z-index:2}
+  .copiar{position:absolute;right:10px;top:34px;font:600 .8rem Sora,sans-serif;background:var(--amb);color:#0a0a14;border:0;border-radius:8px;padding:.45em .8em;cursor:pointer;z-index:2}
   .forma{border-top:3px solid var(--amb)}
   .nota{font-size:.9rem;color:var(--mut);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:14px}
   table.t{width:100%;border-collapse:collapse;font-size:.92rem}
@@ -143,7 +144,7 @@
     <a class="sec" href="#avaliar">Evaluar</a>
     <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/sete-provas-ia" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-sete-provas-ia" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -156,10 +157,10 @@
       <p class="lead">El mismo pedido, formulado de la misma manera, para comparar modelos, herramientas o personas. Con respuestas correctas y puntuación por script.</p>
       <div class="cta">
         <a class="btn" href="#provas">Ver las 7 pruebas</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/sete-provas-ia" target="_blank" rel="noopener">Ver en GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-sete-provas-ia" target="_blank" rel="noopener">Ver en GitHub</a>
       </div>
     </div>
-    <figure><img src="../assets/banner-es.jpg" alt="Banner: 7 pruebas para cualquier IA"></figure>
+    <figure><img src="../assets/../capa/capa.png" alt="Banner: 7 pruebas para cualquier IA"></figure>
   </div>
 </header>
 
@@ -172,7 +173,7 @@
   <span class="chip">Qué es</span>
   <h2>Una prueba, tres formas de aplicarla</h2>
   <p class="sub">El núcleo de la tarea es igual en los tres formatos. Solo cambia lo que la herramienta puede hacer: guardar archivos, responder en un chat o trabajar a mano.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-es.jpg" alt="Las siete pruebas: página de ventas, panel, presentación, explicativo, editor de fotos y juego 3D" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="Las siete pruebas: página de ventas, panel, presentación, explicativo, editor de fotos y juego 3D" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card forma"><h3>🗂️ Agente con carpeta</h3><p>Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode. El agente lee los datos de la carpeta, guarda los archivos y escribe un ENTREGA.md con un resumen de lo que hizo.</p></div>
     <div class="card forma"><h3>💬 Ventana de chat</h3><p>Agnes, ChatGPT, Gemini, Claude.ai, DeepSeek, Grok, Copilot. Sin carpeta: la respuesta es un único HTML completo y los datos ya vienen incluidos en la tarea.</p></div>
@@ -1007,7 +1008,7 @@ Ficha de 10 puntos (avaliar/ficha.es.md): funciona, la parte difícil, esmero, h
   <div class="step"><div class="b">1</div><div>
     <h3>Descarga el kit</h3>
     <p>Para copiar los prompts basta con esta página. Para preparar carpetas y evaluar: Python 3 y, de preferencia, Chrome o Chromium (el evaluador abre la página oculta para leer los números que calcula el JavaScript). ¿Sin git? Usa el botón "Code › Download ZIP" en GitHub y descomprímelo. Los nombres de archivo (<code>apresentacao.html</code>, <code>painel.html</code>) y las columnas del CSV quedan en portugués a propósito: el evaluador los busca.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/sete-provas-ia</span>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-sete-provas-ia</span>
 <span class="k">cd</span> sete-provas-ia</pre>
   </div></div>
 
@@ -1081,7 +1082,7 @@ Ficha de 10 puntos (avaliar/ficha.es.md): funciona, la parte difícil, esmero, h
   <div class="wrap">
     <div class="pill">7 pruebas</div><div class="pill">3 formatos</div><div class="pill">Python 3 + Chrome opcional</div>
     <p style="margin-top:18px">sete-provas-ia · kit abierto y gratuito ·
-      <a href="https://github.com/linnoff88-dev/sete-provas-ia">linnoff88-dev/sete-provas-ia</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-sete-provas-ia">linnoff88-dev/sete-provas-ia</a> ·
       <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>

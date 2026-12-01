@@ -1,6 +1,6 @@
 # 7 Pruebas para Cualquier IA
 
-[![7 Pruebas para Cualquier IA](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
+[![7 Pruebas para Cualquier IA](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ Son siete encargos de trabajo listos para copiar: una página de ventas, un pane
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso, con un botón para copiar cada prompt): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (landing + paso a paso, con un botón para copiar cada prompt): **https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/es/**
 
 ## Las 7 pruebas
 
