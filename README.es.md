@@ -1,6 +1,6 @@
 # 7 Pruebas para Cualquier IA
 
-[![7 Pruebas para Cualquier IA](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/es/)
+[![7 Pruebas para Cualquier IA](https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/)](https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
