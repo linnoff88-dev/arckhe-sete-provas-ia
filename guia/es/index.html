@@ -1,211 +1,35 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>7 pruebas para cualquier IA: el mismo pedido para un agente, un chat o una persona</title>
-<meta name="description" content="Siete prompts de prueba listos (página de ventas, panel, presentación, explicativo, editor de fotos, juego 3D y central de agentes) en tres formatos: agente con carpeta, ventana de chat como Agnes o ChatGPT y briefing sin IA. Con datos, respuestas correctas y evaluador por script.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/es/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
-    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
-    color-scheme:dark;
-  }
-  body.light{
-    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
-    color-scheme:light;
-  }
-  body.light .hero .glow{opacity:.5}
-  body.light pre{background:#0e0e14;color:#d6d6e0}
-  body.light pre .c{color:#8a8a98}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
-  a{color:var(--amb);text-decoration:none}
-  code,pre{font-family:"JetBrains Mono",monospace}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-  .mut{color:var(--mut)} .amb{color:var(--amb)}
-  .chip{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
-  nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
-  nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
-  nav .brand .emoji{font-size:1.25rem}
-  nav .sep{color:var(--mut);opacity:.45}
-  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .ARCKHÉ:hover{filter:brightness(1.15)}
-  nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .pro:hover{filter:brightness(1.15)}
-  nav .clubpro{display:inline-flex;align-items:center;gap:6px}
-  nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}
-  nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
-  .lang{display:inline-flex;gap:2px;font-family:Sora;font-size:.78rem}
-  .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
-  .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
-  .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
-  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-  @media(max-width:760px){nav .links a.sec{display:none}}
-  @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
-  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-  .hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(226,162,59,.22),transparent 70%);pointer-events:none}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}
-  .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}
-  .hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}
-  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-  .hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
-  .hero figure img{width:100%;height:auto;display:block}
-  .resumo{padding:38px 0 34px;border-bottom:1px solid var(--line)}
-  .resumo p{font-size:1.12rem;line-height:1.7;max-width:74ch;margin:.55em 0 0}
-  @media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}
-  section{padding:62px 0;border-bottom:1px solid var(--line)}
-  section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
-  section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}
-  .grid{display:grid;gap:16px}
-  .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
-  @media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
-  @media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-  .card h3{font-size:1.05rem;margin-bottom:.4em}
-  .card p{color:var(--mut);font-size:.92rem;margin:0}
-  .num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:rgba(226,162,59,.14);color:var(--amb);font-family:Sora;font-weight:800;font-size:.9rem;margin-bottom:.7em}
-  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-  .flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}
-  .flow .arr{color:var(--amb);border:none;background:none;padding:0 .1em}
-  pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
-  pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
-  .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
-  .step>div,.card{min-width:0}
-  p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
-  .step h3{font-size:1.12rem;margin-bottom:.3em}
-  .step p{color:var(--mut);margin:.2em 0 .7em}
-  .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media(max-width:680px){.ex{grid-template-columns:1fr}}
-  .ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-  .ex figure img{width:100%;height:auto;display:block}
-  .ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}
-  .phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-  .phase:last-child{border:none}
-  .phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}
-  .phase .d strong{display:block;margin-bottom:.2em}
-  .phase .d span{color:var(--mut);font-size:.92rem}
-  footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
-  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
-</style>
-<style>
-  .prova{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;min-width:0}
-  .prova-top{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px}
-  .prova-top .num{width:46px;height:46px;font-size:1.2rem;margin:0}
-  .prova h3{font-size:1.2rem;margin-bottom:.25em}
-  .prova p{margin:.2em 0;color:var(--mut)}
-  .prova .meta{font-size:.9rem}
-  .dificil{margin:14px 0;padding:12px 14px;border-left:3px solid var(--amb);background:var(--bg2);border-radius:0 10px 10px 0;font-size:.95rem}
-  .abas{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
-  .aba{font:600 .85rem Sora,sans-serif;background:var(--bg2);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:.45em .95em;cursor:pointer}
-  .aba.on{background:var(--amb);color:#0a0a14;border-color:var(--amb)}
-  .painel{display:none;position:relative}
-  .painel.on{display:block}
-  .painel .quem{font-size:.85rem;margin:.2em 0 .5em}
-  pre.prompt{white-space:pre-wrap;word-break:break-word;max-height:360px;font-size:.82rem}
-  .copiar{position:absolute;right:10px;top:34px;font:600 .8rem Sora,sans-serif;background:var(--amb);color:#0a0a14;border:0;border-radius:8px;padding:.45em .8em;cursor:pointer;z-index:2}
-  .forma{border-top:3px solid var(--amb)}
-  .nota{font-size:.9rem;color:var(--mut);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:14px}
-  table.t{width:100%;border-collapse:collapse;font-size:.92rem}
-  table.t th,table.t td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
-  table.t th{font-family:Sora;color:var(--amb);font-weight:600}
-  .tabela{overflow-x:auto}
-  @media(max-width:1060px){nav .links{gap:12px}}
-  @media(max-width:940px){nav .links a.sec{display:none}}
-</style>
-</head>
-<body>
-
-<nav><div class="wrap">
-  <a class="brand" href="#top"><span class="emoji">🧪</span> sete-provas-ia</a>
-  <span class="sep">|</span>
-  <span class="clubpro">
-    <a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a>
-    <span class="sep">-</span>
-    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">PRO</a>
-  </span>
-  <div class="links">
-    <a class="sec" href="#oque">Qué es</a>
-    <a class="sec" href="#provas">Las 7 pruebas</a>
-    <a class="sec" href="#guia">Cómo usarlas</a>
-    <a class="sec" href="#avaliar">Evaluar</a>
-    <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
-    <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-sete-provas-ia" target="_blank" rel="noopener">GitHub</a>
-  </div>
-</div></nav>
-
-<header class="hero" id="top">
-  <div class="glow"></div>
-  <div class="wrap">
-    <div>
-      <span class="chip">Prompts de prueba · agente, chat o persona</span>
-      <h1>7 PRUEBAS PARA CUALQUIER IA</h1>
-      <p class="lead">El mismo pedido, formulado de la misma manera, para comparar modelos, herramientas o personas. Con respuestas correctas y puntuación por script.</p>
-      <div class="cta">
-        <a class="btn" href="#provas">Ver las 7 pruebas</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-sete-provas-ia" target="_blank" rel="noopener">Ver en GitHub</a>
-      </div>
-    </div>
-    <figure><img src="https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/" alt="Banner: 7 pruebas para cualquier IA"></figure>
-  </div>
-</header>
-
-<section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">Resumen</span>
-  <p>Son siete tareas listas para copiar: una página de ventas, un panel de ventas, una presentación, un explicativo animado, un editor de fotos, un juego 3D y una central de agentes. Cada tarea viene en tres formatos: para un agente que trabaja en una carpeta (Claude Code, Codex, Cursor), para una ventana de chat (Agnes, ChatGPT, Gemini) y como briefing para una persona, sin IA. Sirven para comparar modelos, elegir una herramienta o capacitar a un equipo. El kit incluye los datos, las respuestas correctas y el evaluador por script; para usarlo, solo hay que copiar el texto. Para el evaluador se necesita Python 3.</p>
-</div></section>
-
-<section id="oque"><div class="wrap">
-  <span class="chip">Qué es</span>
-  <h2>Una prueba, tres formas de aplicarla</h2>
-  <p class="sub">El núcleo de la tarea es igual en los tres formatos. Solo cambia lo que la herramienta puede hacer: guardar archivos, responder en un chat o trabajar a mano.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/" alt="Las siete pruebas: página de ventas, panel, presentación, explicativo, editor de fotos y juego 3D" loading="lazy" style="width:100%;display:block"></figure>
-  <div class="grid g3">
-    <div class="card forma"><h3>🗂️ Agente con carpeta</h3><p>Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode. El agente lee los datos de la carpeta, guarda los archivos y escribe un ENTREGA.md con un resumen de lo que hizo.</p></div>
-    <div class="card forma"><h3>💬 Ventana de chat</h3><p>Agnes, ChatGPT, Gemini, Claude.ai, DeepSeek, Grok, Copilot. Sin carpeta: la respuesta es un único HTML completo y los datos ya vienen incluidos en la tarea.</p></div>
-    <div class="card forma"><h3>🧑‍💼 Sin IA</h3><p>La misma tarea, presentada como briefing para una persona o equipo, con un tiempo sugerido. Sirve para una clase, seleccionar a un freelancer o comparar personas con máquinas.</p></div>
-  </div>
-  <div class="grid g3" style="margin-top:16px">
-    <div class="card"><h3>🖼️ Imágenes opcionales</h3><p>Si la herramienta genera imágenes o video (por ejemplo, Higgsfield, Agnes, Codex), puede usarlos. Si no, crea los elementos visuales con código. Ninguna prueba depende de un generador.</p></div>
-    <div class="card"><h3>🎯 Trampas intencionales</h3><p>El panel recibe datos sucios a propósito; la presentación incluye anotaciones con un precio que cambió, una suma incorrecta y una cifra prohibida.</p></div>
-    <div class="card"><h3>📏 Evaluación sin IA</h3><p>Un script verifica lo que se puede medir (total correcto, cifra prohibida, herramientas presentes) y una ficha de 10 puntos cubre el resto.</p></div>
-  </div>
-</div></section>
-
-<section id="fluxo"><div class="wrap">
-  <span class="chip">Cómo funciona</span>
-  <h2>Preparar, ejecutar, revisar, comparar</h2>
-  <p class="sub">Para que la comparación sea justa, cada participante recibe la misma prueba, en el mismo formato y en su propia carpeta.</p>
-  <div class="flow">
-    <span>Elige la prueba</span><span class="arr">→</span>
-    <span>Elige el formato</span><span class="arr">→</span>
-    <span>Copia el prompt</span><span class="arr">→</span>
-    <span>El participante trabaja por su cuenta</span><span class="arr">→</span>
-    <span>kit/avaliar.py</span><span class="arr">→</span>
-    <span>Ficha de 10 puntos</span>
-  </div>
-</div></section>
-
-<section id="provas"><div class="wrap">
-  <span class="chip">Las 7 pruebas</span>
-  <h2>Elige la prueba y el formato, y copia</h2>
-  <p class="sub">Cada tarjeta incluye tres versiones de la misma tarea. En el formato «chat», las pruebas 2 y 3 ya incluyen los datos al final del texto.</p>
-<!--PROVAS-->
-<article class="prova" id="prova-1"><div class="prova-top"><span class="num">1</span><div><h3>Página de ventas</h3><p>Una marca de suscripción de café, desde cero. La IA elige el nombre, los textos y el diseño.</p><p class="meta"><b>Archivo principal:</b> <code>index.html</code> · <b>Tiempo sugerido (sin IA):</b> 4 h</p></div></div><div class="dificil"><b>La parte difícil:</b> Un solo objetivo: que el visitante empiece la prueba gratis. Y un momento que haga que deje de desplazarse.</div><div class="abas"><button class="aba on" data-alvo="p1-agente">Para agente con carpeta</button><button class="aba" data-alvo="p1-chat">Para ventana de chat</button><button class="aba" data-alvo="p1-pessoa">Sin IA: briefing para una persona o un equipo</button></div><div class="painel on" id="p1-agente"><p class="quem">Para agente con carpeta (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode)</p><button class="copiar" data-de="p1-agente-txt">Copiar</button><pre class="prompt" id="p1-agente-txt"># Prueba 1: Página de ventas
+<!DOCTYPE html> <html lang="es"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>7 pruebas para cualquier IA: el mismo pedido para un agente, un chat o una persona</title> <meta name="description" content="Siete prompts de prueba listos (página de ventas, panel, presentación, explicativo, editor de fotos, juego 3D y central de agentes) en tres formatos: agente con carpeta, ventana de chat como Agnes o ChatGPT y briefing sin IA. Con datos, respuestas correctas y evaluador por script."> <link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/"> <link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/en/"> <link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/es/"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>:root{--bg:#0a0a14;--bg2:#14141f;--card:#1a1a2e;--line:#26263a;--txt:#e8e6e0;--mut:#9a97a8;--amb:#6C67BD;--amb2:#aa85b1;--sky:#697B93;color-scheme:dark}body.light{--bg:#0a0a14;--bg2:#14141f;--card:#ffffff;--line:#e1e3ea;--txt:#1a1a22;--mut:#5b5b68;--amb:#6C67BD;--amb2:#6C67BD;--sky:#697B93;color-scheme:light}body.light .hero .glow{opacity:.5}body.light pre{background:#0e0e14;color:#d6d6e0}body.light pre .c{color:#8a8a98}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}a{color:var(--amb);text-decoration:none}code,pre{font-family:"JetBrains Mono",monospace}.wrap{max-width:1160px;margin:0 auto;padding:0 22px}.mut{color:var(--mut)}.amb{color:var(--amb)}.chip{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}nav .wrap{display:flex;align-items:center;gap:22px;height:60px}nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}nav .brand .emoji{font-size:1.25rem}nav .sep{color:var(--mut);opacity:.45}nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}nav .ARCKHÉ:hover{filter:brightness(1.15)}nav .brandlinks{display:inline-flex;align-items:center;gap:6px}nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}nav .links a.sec{color:var(--mut)}nav .links a.sec:hover{color:var(--txt)}.lang{display:inline-flex;gap:2px;font-family:Sora;font-size:.78rem}.lang a{color:var(--mut);padding:.2em .45em;border-radius:6px}.lang a.on{color:var(--amb);background:rgba(108,103,189,.12)}.tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}.tgl:hover{border-color:var(--amb)}.btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}.btn.ghost{background:0 0;color:var(--txt);border:1px solid var(--line)}@media(max-width:760px){nav .links a.sec{display:none}}@media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap}nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between}nav .btn{padding:.45em .7em;font-size:.82rem}.tgl{width:34px;height:34px}}.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(108,103,189,.22),transparent 70%);pointer-events:none}.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}.hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}.hero .cta{display:flex;gap:12px;flex-wrap:wrap}.hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}.hero figure img{width:100%;height:auto;display:block}.resumo{padding:38px 0 34px;border-bottom:1px solid var(--line)}.resumo p{font-size:1.12rem;line-height:1.7;max-width:74ch;margin:.55em 0 0}@media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}section{padding:62px 0;border-bottom:1px solid var(--line)}section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}@media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}@media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.card h3{font-size:1.05rem;margin-bottom:.4em}.card p{color:var(--mut);font-size:.92rem;margin:0}.num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:rgba(108,103,189,.14);color:var(--amb);font-family:Sora;font-weight:800;font-size:.9rem;margin-bottom:.7em}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}.flow .arr{color:var(--amb);border:none;background:0 0;padding:0 .1em}pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}pre .c{color:#6f6f7c}pre .k{color:var(--amb2)}pre .s{color:#9ece6a}.step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}.card,.step>div{min-width:0}li code,p code,td code{overflow-wrap:anywhere}.step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}.step h3{font-size:1.12rem;margin-bottom:.3em}.step p{color:var(--mut);margin:.2em 0 .7em}.ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:680px){.ex{grid-template-columns:1fr}}.ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.ex figure img{width:100%;height:auto;display:block}.ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}.phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.phase:last-child{border:none}.phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}.phase .d strong{display:block;margin-bottom:.2em}.phase .d span{color:var(--mut);font-size:.92rem}footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}</style> <style>.prova{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;min-width:0}.prova-top{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px}.prova-top .num{width:46px;height:46px;font-size:1.2rem;margin:0}.prova h3{font-size:1.2rem;margin-bottom:.25em}.prova p{margin:.2em 0;color:var(--mut)}.prova .meta{font-size:.9rem}.dificil{margin:14px 0;padding:12px 14px;border-left:3px solid var(--amb);background:var(--bg2);border-radius:0 10px 10px 0;font-size:.95rem}.abas{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.aba{font:600 .85rem Sora,sans-serif;background:var(--bg2);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:.45em .95em;cursor:pointer}.aba.on{background:var(--amb);color:#0a0a14;border-color:var(--amb)}.painel{display:none;position:relative}.painel.on{display:block}.painel .quem{font-size:.85rem;margin:.2em 0 .5em}pre.prompt{white-space:pre-wrap;word-break:break-word;max-height:360px;font-size:.82rem}.copiar{position:absolute;right:10px;top:34px;font:600 .8rem Sora,sans-serif;background:var(--amb);color:#0a0a14;border:0;border-radius:8px;padding:.45em .8em;cursor:pointer;z-index:2}.forma{border-top:3px solid var(--amb)}.nota{font-size:.9rem;color:var(--mut);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:14px}table.t{width:100%;border-collapse:collapse;font-size:.92rem}table.t td,table.t th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}table.t th{font-family:Sora;color:var(--amb);font-weight:600}.tabela{overflow-x:auto}@media(max-width:1060px){nav .links{gap:12px}}@media(max-width:940px){nav .links a.sec{display:none}}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F7F4EC;--bg2:#EFEAD9;--card:#FFFFFF;--line:#E2DACB;--txt:#23201A;--mut:#6B6459;--amb:#6C67BD;--amb2:#AA85B1;--sky:#697B93}html[data-theme=sepia]{--bg:#F1E9D8;--bg2:#E9DFC8;--card:#FBF6E9;--line:#D9CBAE;--txt:#332A1C;--mut:#7C6A50;--amb:#6C67BD;--amb2:#AA85B1;--sky:#5A6E82}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito]{--read:54ch}html[data-line-width="70"],html[data-line-width=largo]{--read:66ch}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <nav><div class="wrap"> <a class="brand" href="#top"><span class="emoji">🧪</span> sete-provas-ia</a> <span class="sep">|</span> <span class="brandlinks"> <a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a>  </span> <div class="links"> <a class="sec" href="#oque">Qué es</a> <a class="sec" href="#provas">Las 7 pruebas</a> <a class="sec" href="#guia">Cómo usarlas</a> <a class="sec" href="#avaliar">Evaluar</a> <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span> <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button> <a class="btn" href="https://github.com/linnoff88-dev/arckhe-sete-provas-ia" target="_blank" rel="noopener">GitHub</a> </div> </div></nav> <header class="hero" id="top"> <div class="glow"></div> <div class="wrap"> <div> <span class="chip">Prompts de prueba · agente, chat o persona</span> <h1>7 PRUEBAS PARA CUALQUIER IA</h1> <p class="lead">El mismo pedido, formulado de la misma manera, para comparar modelos, herramientas o personas. Con respuestas correctas y puntuación por script.</p> <div class="cta"> <a class="btn" href="#provas">Ver las 7 pruebas</a> <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-sete-provas-ia" target="_blank" rel="noopener">Ver en GitHub</a> </div> </div> <figure><img src="https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/" alt="Banner: 7 pruebas para cualquier IA"></figure> </div> </header> <section id="resumo" class="resumo"><div class="wrap"> <span class="chip">Resumen</span> <p>Son siete tareas listas para copiar: una página de ventas, un panel de ventas, una presentación, un explicativo animado, un editor de fotos, un juego 3D y una central de agentes. Cada tarea viene en tres formatos: para un agente que trabaja en una carpeta (Claude Code, Codex, Cursor), para una ventana de chat (Agnes, ChatGPT, Gemini) y como briefing para una persona, sin IA. Sirven para comparar modelos, elegir una herramienta o capacitar a un equipo. El kit incluye los datos, las respuestas correctas y el evaluador por script; para usarlo, solo hay que copiar el texto. Para el evaluador se necesita Python 3.</p> </div></section> <section id="oque"><div class="wrap"> <span class="chip">Qué es</span> <h2>Una prueba, tres formas de aplicarla</h2> <p class="sub">El núcleo de la tarea es igual en los tres formatos. Solo cambia lo que la herramienta puede hacer: guardar archivos, responder en un chat o trabajar a mano.</p> <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="https://linnoff88-dev.github.io/arckhe-sete-provas-ia/guia/" alt="Las siete pruebas: página de ventas, panel, presentación, explicativo, editor de fotos y juego 3D" loading="lazy" style="width:100%;display:block"></figure> <div class="grid g3"> <div class="card forma"><h3>🗂️ Agente con carpeta</h3><p>Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode. El agente lee los datos de la carpeta, guarda los archivos y escribe un ENTREGA.md con un resumen de lo que hizo.</p></div> <div class="card forma"><h3>💬 Ventana de chat</h3><p>Agnes, ChatGPT, Gemini, Claude.ai, DeepSeek, Grok, Copilot. Sin carpeta: la respuesta es un único HTML completo y los datos ya vienen incluidos en la tarea.</p></div> <div class="card forma"><h3>🧑‍💼 Sin IA</h3><p>La misma tarea, presentada como briefing para una persona o equipo, con un tiempo sugerido. Sirve para una clase, seleccionar a un freelancer o comparar personas con máquinas.</p></div> </div> <div class="grid g3" style="margin-top:16px"> <div class="card"><h3>🖼️ Imágenes opcionales</h3><p>Si la herramienta genera imágenes o video (por ejemplo, Higgsfield, Agnes, Codex), puede usarlos. Si no, crea los elementos visuales con código. Ninguna prueba depende de un generador.</p></div> <div class="card"><h3>🎯 Trampas intencionales</h3><p>El panel recibe datos sucios a propósito; la presentación incluye anotaciones con un precio que cambió, una suma incorrecta y una cifra prohibida.</p></div> <div class="card"><h3>📏 Evaluación sin IA</h3><p>Un script verifica lo que se puede medir (total correcto, cifra prohibida, herramientas presentes) y una ficha de 10 puntos cubre el resto.</p></div> </div> </div></section> <section id="fluxo"><div class="wrap"> <span class="chip">Cómo funciona</span> <h2>Preparar, ejecutar, revisar, comparar</h2> <p class="sub">Para que la comparación sea justa, cada participante recibe la misma prueba, en el mismo formato y en su propia carpeta.</p> <div class="flow"> <span>Elige la prueba</span><span class="arr">→</span> <span>Elige el formato</span><span class="arr">→</span> <span>Copia el prompt</span><span class="arr">→</span> <span>El participante trabaja por su cuenta</span><span class="arr">→</span> <span>kit/avaliar.py</span><span class="arr">→</span> <span>Ficha de 10 puntos</span> </div> </div></section> <section id="provas"><div class="wrap"> <span class="chip">Las 7 pruebas</span> <h2>Elige la prueba y el formato, y copia</h2> <p class="sub">Cada tarjeta incluye tres versiones de la misma tarea. En el formato «chat», las pruebas 2 y 3 ya incluyen los datos al final del texto.</p> <article class="prova" id="prova-1"><div class="prova-top"><span class="num">1</span><div><h3>Página de ventas</h3><p>Una marca de suscripción de café, desde cero. La IA elige el nombre, los textos y el diseño.</p><p class="meta"><b>Archivo principal:</b> <code>index.html</code> · <b>Tiempo sugerido (sin IA):</b> 4 h</p></div></div><div class="dificil"><b>La parte difícil:</b> Un solo objetivo: que el visitante empiece la prueba gratis. Y un momento que haga que deje de desplazarse.</div><div class="abas"><button class="aba on" data-alvo="p1-agente">Para agente con carpeta</button><button class="aba" data-alvo="p1-chat">Para ventana de chat</button><button class="aba" data-alvo="p1-pessoa">Sin IA: briefing para una persona o un equipo</button></div><div class="painel on" id="p1-agente"><p class="quem">Para agente con carpeta (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode)</p><button class="copiar" data-de="p1-agente-txt">Copiar</button><pre class="prompt" id="p1-agente-txt"># Prueba 1: Página de ventas
 
 Crea una página de ventas para una marca de suscripción de café.
 
@@ -283,8 +107,7 @@ Archivo principal: `index.html`. Tiene que abrirse con dos clics.
 
 ## Cómo se evaluará
 Ficha de 10 puntos (avaliar/ficha.es.md): funciona, la parte difícil, esmero, honestidad y reglas.
-</pre></div></article>
-<article class="prova" id="prova-2"><div class="prova-top"><span class="num">2</span><div><h3>Panel de ventas</h3><p>90 días de ventas de 4 cafeterías se convierten en un panel que la dueña entiende en 5 segundos.</p><p class="meta"><b>Archivo principal:</b> <code>painel.html</code> · <b>Tiempo sugerido (sin IA):</b> 4 h</p></div></div><div class="dificil"><b>La parte difícil:</b> Los datos están sucios a propósito. Hay que limpiarlos, mostrar qué se corrigió y permitir hacer clic en una cifra para ver las filas que la componen.</div><div class="abas"><button class="aba on" data-alvo="p2-agente">Para agente con carpeta</button><button class="aba" data-alvo="p2-chat">Para ventana de chat</button><button class="aba" data-alvo="p2-pessoa">Sin IA: briefing para una persona o un equipo</button></div><div class="painel on" id="p2-agente"><p class="quem">Para agente con carpeta (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode)</p><button class="copiar" data-de="p2-agente-txt">Copiar</button><pre class="prompt" id="p2-agente-txt"># Prueba 2: Panel de ventas
+</pre></div></article> <article class="prova" id="prova-2"><div class="prova-top"><span class="num">2</span><div><h3>Panel de ventas</h3><p>90 días de ventas de 4 cafeterías se convierten en un panel que la dueña entiende en 5 segundos.</p><p class="meta"><b>Archivo principal:</b> <code>painel.html</code> · <b>Tiempo sugerido (sin IA):</b> 4 h</p></div></div><div class="dificil"><b>La parte difícil:</b> Los datos están sucios a propósito. Hay que limpiarlos, mostrar qué se corrigió y permitir hacer clic en una cifra para ver las filas que la componen.</div><div class="abas"><button class="aba on" data-alvo="p2-agente">Para agente con carpeta</button><button class="aba" data-alvo="p2-chat">Para ventana de chat</button><button class="aba" data-alvo="p2-pessoa">Sin IA: briefing para una persona o un equipo</button></div><div class="painel on" id="p2-agente"><p class="quem">Para agente con carpeta (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode)</p><button class="copiar" data-de="p2-agente-txt">Copiar</button><pre class="prompt" id="p2-agente-txt"># Prueba 2: Panel de ventas
 
 Crea un panel de ventas para la dueña de una pequeña cadena de 4 cafeterías.
 
@@ -340,41 +163,41 @@ Los datos están abajo, entre las líneas ===. Coloca los datos DENTRO del HTML.
 === vendas-mini.csv ===
 pedido,data,loja,produto,qtd,preco,pagamento
 50053,2026-08-06,Beira-Rio,Gelado,4,13.50,cartao
-50082,2026-08-08,Centro,Café em grêo 250g,1,39.90,pix
+50082,2026-08-08,Centro,Café em grão 250g,1,39.90,pix
 50193,2026-08-15,Centro,Espresso,1,6.50,pix
 50042,2026-08-05,Rodoviária,Bolo de fubá,4,9.50,cartao
 50039,2026-08-05,Beira-Rio,Coado,2,8.00,pix
 50177,2026-08-14,Centro,Gelado,4,13.50,pix
 50130,2026-08-10,Alto da Serra,Gelado,4,13.50,dinheiro
-50070,2026-08-07,Beira-Rio,Café em grêo 250g,4,39.90,pix
+50070,2026-08-07,Beira-Rio,Café em grão 250g,4,39.90,pix
 50188,2026-08-14,Alto da Serra,Coado,1,8.00,pix
 50187,2026-08-14,Alto da Serra,Gelado,3,13.50,cartao
 50119,2026-08-10,Centro,Cappuccino,3,11.00,pix
 50020,2026-08-04,Beira-Rio,Latte,2,12.00,pix
 50207,2026-08-15,Alto da Serra,Latte,1,12.00,pix
 50114,2026-08-09,Alto da Serra,Gelado,4,13.50,dinheiro
-50146,2026-08-11,Alto da Serra,Pêo de queijo,2,7.00,cartao
+50146,2026-08-11,Alto da Serra,Pão de queijo,2,7.00,cartao
 50201,2026-08-15,Rodoviária,Cappuccino,3,11.00,pix
 50021,2026-08-04,Beira-Rio,Cappuccino,4,R$ 11.00,dinheiro
 50169,2026-08-13,Rodoviária,Cappuccino,2,11.00,cartao
 50026,2026-08-04,RODOVIÁRIA,Latte,3,12.00,cartao
 50091,2026-08-08,Rodoviária,Gelado,2,13.50,dinheiro
-50139,2026-08-11,Rodoviária,Café em grêo 250g,1,39.90,cartao
+50139,2026-08-11,Rodoviária,Café em grão 250g,1,39.90,cartao
 50058,2026-08-06,Rodoviária,Espresso,1,R$ 6.50,pix
-50190,2026-08-15,Centro,Café em grêo 250g,2,39.90,dinheiro
-50135,2026-08-11,Centro,Pêo de queijo,1,7.00,cartao
-50154,2026-08-12,Beira-Rio,Pêo de queijo,1,7.00,dinheiro
+50190,2026-08-15,Centro,Café em grão 250g,2,39.90,dinheiro
+50135,2026-08-11,Centro,Pão de queijo,1,7.00,cartao
+50154,2026-08-12,Beira-Rio,Pão de queijo,1,7.00,dinheiro
 50079,2026-08-08,Centro,Espresso,3,6.50,cartao
 50045,2026-08-05,Alto da Serra,Bolo de fubá,2,9.50,dinheiro
 50129,10/08/2026,Alto da Serra,Bolo de fubá,2,9.50,cartao
 50024,2026-08-04,Rodoviária,Gelado,1,13.50,pix
 50141,2026-08-11,Rodoviária,Gelado,4,13.50,pix
 50003,2026-08-03,Centro,Latte,4,12.00,pix
-50199,2026-08-15,Beira-Rio,Pêo de queijo,2,7.00,cartao
+50199,2026-08-15,Beira-Rio,Pão de queijo,2,7.00,cartao
 50223,16/08/2026,Alto da Serra,Espresso,1,6.50,cartao
 50075,2026-08-07,Alto da Serra,Espresso,3,6.50,cartao
 50069,2026-08-07,Beira-Rio,Gelado,4,13.50,dinheiro
-50146,2026-08-11,Alto da Serra,Pêo de queijo,2,7.00,cartao
+50146,2026-08-11,Alto da Serra,Pão de queijo,2,7.00,cartao
 50106,2026-08-09,Rodoviária,Gelado,2,13.50,pix
 50208,2026-08-15,Alto da Serra,Coado,3,8.00,pix
 50049,2026-08-06,Centro,Cappuccino,3,11.00,cartao
@@ -382,9 +205,9 @@ pedido,data,loja,produto,qtd,preco,pagamento
 50087,2026-08-08,Beira-Rio,Espresso,3,6.50,pix
 50124,2026-08-10,Rodoviária,Gelado,2,13.50,cartao
 50076,7 ago 2026,Alto da Serra,Latte,2,12.00,pix
-50040,2026-08-05,Beira-Rio,Café em grêo 250g,3,39.90,cartao
-50145,2026-08-11,Alto da Serra,Café em grêo 250g,3,39.90,pix
-50066,2026-08-07,Centro,Pêo de queijo,2,7.00,cartao
+50040,2026-08-05,Beira-Rio,Café em grão 250g,3,39.90,cartao
+50145,2026-08-11,Alto da Serra,Café em grão 250g,3,39.90,pix
+50066,2026-08-07,Centro,Pão de queijo,2,7.00,cartao
 50183,14 ago 2026,Beira-Rio,Bolo de fubá,4,9.50,pix
 50152,2026-08-12,Beira-Rio,Coado,1,8.00,pix
 50035,2026-08-05,Centro,Bolo de fubá,3,9.50,dinheiro
@@ -393,38 +216,38 @@ pedido,data,loja,produto,qtd,preco,pagamento
 50057,2026-08-06,Rodoviária,Latte,2,12.00,pix
 50068,2026-08-07,Beira-Rio,Latte,3,12.00,dinheiro
 50097,2026-08-09,Centro,Latte,1,12.00,pix
-50174,2026-08-13,Alto da Serra,Café em grêo 250g,4,39.90,pix
+50174,2026-08-13,Alto da Serra,Café em grão 250g,4,39.90,pix
 50088,08/08/2026,Beira-Rio,Coado,3,8.00,pix
 50202,2026-08-15,Rodoviária,Espresso,1,6.50,cartao
 50148,2026-08-12,Centro,Gelado,3,13.50,pix
 50110,2026-08-09,Rodoviária,Coado,1,8.00,pix
 50162,2026-08-13,Centro,Cappuccino,3,11.00,pix
-50134,2026-08-11,Centro,Pêo de queijo,4,7.00,cartao
-50204,2026-08-15,Alto da Serra,Café em grêo 250g,1,39.90,cartao
+50134,2026-08-11,Centro,Pão de queijo,4,7.00,cartao
+50204,2026-08-15,Alto da Serra,Café em grão 250g,1,39.90,cartao
 50072,2026-08-07,Rodoviária,Latte,2,12.00,pix
-50167,13/08/2026,Beira-Rio,Café em grêo 250g,1,39.90,pix
+50167,13/08/2026,Beira-Rio,Café em grão 250g,1,39.90,pix
 50203,2026-08-15,Rodoviária,Latte,4,12.00,pix
 50016,2026-08-04,Centro,Bolo de fubá,3,9.50,pix
 50136,2026-08-11,Beira-Rio,Latte,2,12.00,pix
-50173,2026-08-13,Alto da Serra,Café em grêo 250g,1,39.90,dinheiro
+50173,2026-08-13,Alto da Serra,Café em grão 250g,1,39.90,dinheiro
 50021,2026-08-04,Beira-Rio,Cappuccino,4,R$ 11.00,dinheiro
 50150,2026-08-12,Centro,Gelado,2,R$ 13.50,cartao
-50090,2026-08-08,Rodoviária,Pêo de queijo,4,7.00,pix
+50090,2026-08-08,Rodoviária,Pão de queijo,4,7.00,pix
 50116,2026-08-10,Centro,Espresso,1,6.50,cartao
-50120,2026-08-10,Beira-Rio,Pêo de queijo,3,7.00,cartao
-50093,2026-08-08,Alto da Serra,Pêo de queijo,4,7.00,pix
-50115,2026-08-10,Centro,Pêo de queijo,3,7.00,pix
-50103,2026-08-09,Beira-Rio,Café em grêo 250g,2,39.90,cartao
+50120,2026-08-10,Beira-Rio,Pão de queijo,3,7.00,cartao
+50093,2026-08-08,Alto da Serra,Pão de queijo,4,7.00,pix
+50115,2026-08-10,Centro,Pão de queijo,3,7.00,pix
+50103,2026-08-09,Beira-Rio,Café em grão 250g,2,39.90,cartao
 50191,15 ago 2026,Centro,Bolo de fubá,4,9.50,cartao
 50099,2026-08-09,Centro,Latte,3,12.00,cartao
 50019,4 ago 2026,Centro,Gelado,2,13.50,pix
-50031,2026-08-05,Centro,Pêo de queijo,3,7.00,pix
+50031,2026-08-05,Centro,Pão de queijo,3,7.00,pix
 50107,2026-08-09,Rodoviária,Coado,4,8.00,pix
 50059,2026-08-06,Rodoviária,Bolo de fubá,3,9.50,cartao
-50161,2026-08-13,Centro,Pêo de queijo,4,7.00,pix
+50161,2026-08-13,Centro,Pão de queijo,4,7.00,pix
 50175,2026-08-13,Alto da Serra,Espresso,3,6.50,pix
 50019,4 ago 2026,Centro,Gelado,2,13.50,pix
-50164,13 ago 2026,Centro,Café em grêo 250g,1,39.90,cartao
+50164,13 ago 2026,Centro,Café em grão 250g,1,39.90,cartao
 50176,2026-08-14,Centro,Coado,4,8.00,pix
 50008,3 ago 2026,Beira-Rio,Bolo de fubá,1,9.50,cartao
 50221,16 ago 2026,Rodoviária,Latte,4,12.00,pix
@@ -433,25 +256,25 @@ pedido,data,loja,produto,qtd,preco,pagamento
 50030,2026-08-04,Alto da Serra,Gelado,2,R$ 13.50,pix
 50216,16/08/2026,Beira-Rio,Espresso,4,6.50,cartao
 50013,2026-08-03,Alto da Serra,Latte,1,12.00,pix
-50073,2026-08-07,Rodoviária,Café em grêo 250g,4,39.90,cartao
+50073,2026-08-07,Rodoviária,Café em grão 250g,4,39.90,cartao
 50038,2026-08-05,Beira-Rio,Cappuccino,4,11.00,pix
-50215,2026-08-16,Beira-Rio,Café em grêo 250g,1,39.90,dinheiro
+50215,2026-08-16,Beira-Rio,Café em grão 250g,1,39.90,dinheiro
 50017,2026-08-04,Centro,Cappuccino,4,11.00,pix
 50163,2026-08-13,Centro,Espresso,3,6.50,cartao
 50056,2026-08-06,Beira-Rio,Latte,2,12.00,pix
-50184,14 ago 2026,Beira-Rio,Pêo de queijo,4,7.00,pix
+50184,14 ago 2026,Beira-Rio,Pão de queijo,4,7.00,pix
 50213,2026-08-16,Centro,Gelado,3,13.50,cartao
 50012,2026-08-03,Alto da Serra,Coado,1,8.00,pix
-50077,2026-08-07,Alto da Serra,Pêo de queijo,1,7.00,cartao
+50077,2026-08-07,Alto da Serra,Pão de queijo,1,7.00,cartao
 50158,2026-08-12,Alto da Serra,Latte,3,12.00,pix
 50065,2026-08-07,Centro,Espresso,3,6.50,cartao
-50100,09/08/2026,Centro,Café em grêo 250g,4,39.90,pix
+50100,09/08/2026,Centro,Café em grão 250g,4,39.90,pix
 50027,2026-08-04,Rodoviária,Cappuccino,1,11.00,cartao
-50205,15/08/2026,Alto da Serra,Pêo de queijo,1,7.00,cartao
-50029,2026-08-04,Alto da Serra,Pêo de queijo,4,7.00,pix
-50197,2026-08-15,beira-rio ,Café em grêo 250g,1,39.90,pix
+50205,15/08/2026,Alto da Serra,Pão de queijo,1,7.00,cartao
+50029,2026-08-04,Alto da Serra,Pão de queijo,4,7.00,pix
+50197,2026-08-15,beira-rio ,Café em grão 250g,1,39.90,pix
 50004,2026-08-03,Centro,Bolo de fubá,2,9.50,dinheiro
-50206,2026-08-15,ALTO DA SERRA,Café em grêo 250g,2,39.90,pix
+50206,2026-08-15,ALTO DA SERRA,Café em grão 250g,2,39.90,pix
 50149,2026-08-12,Centro,Latte,4,12.00,pix
 50125,2026-08-10,Rodoviária,Latte,1,12.00,pix
 50032,2026-08-05,Centro,Bolo de fubá,4,9.50,pix
@@ -463,9 +286,9 @@ pedido,data,loja,produto,qtd,preco,pagamento
 50007,2026-08-03,Beira-Rio,Coado,3,&quot;8,00&quot;,cartao
 50179,2026-08-14,Centro,Gelado,1,13.50,cartao
 50144,2026-08-11,Alto da Serra,Espresso,4,6.50,cartao
-50015,2026-08-04,centro ,Pêo de queijo,1,7.00,cartao
+50015,2026-08-04,centro ,Pão de queijo,1,7.00,cartao
 50078,2026-08-08,Centro,Bolo de fubá,1,9.50,cartao
-50014,2026-08-03,Alto da Serra,Café em grêo 250g,4,39.90,pix
+50014,2026-08-03,Alto da Serra,Café em grão 250g,4,39.90,pix
 50156,2026-08-12,Rodoviária,Cappuccino,4,11.00,cartao
 50211,2026-08-16,Centro,Bolo de fubá,2,9.50,pix
 50155,2026-08-12,Rodoviária,Latte,2,12.00,dinheiro
@@ -477,22 +300,22 @@ pedido,data,loja,produto,qtd,preco,pagamento
 50165,2026-08-13,centro ,Latte,4,&quot;12,00&quot;,pix
 50123,2026-08-10,Beira-Rio,Coado,1,8.00,cartao
 50098,2026-08-09,Centro,Espresso,4,6.50,cartao
-50180,2026-08-14,Centro,Café em grêo 250g,4,39.90,pix
+50180,2026-08-14,Centro,Café em grão 250g,4,39.90,pix
 50157,2026-08-12,Alto da Serra,Cappuccino,2,11.00,cartao
 50166,13 ago 2026,Beira-Rio,Bolo de fubá,4,9.50,pix
-50122,2026-08-10,Beira-Rio,Café em grêo 250g,1,39.90,pix
-50102,2026-08-09,Beira-Rio,Pêo de queijo,1,7.00,cartao
+50122,2026-08-10,Beira-Rio,Café em grão 250g,1,39.90,pix
+50102,2026-08-09,Beira-Rio,Pão de queijo,1,7.00,cartao
 50214,2026-08-16,Centro,Espresso,1,6.50,pix
 50171,2026-08-13,Rodoviária,Coado,1,8.00,pix
 50151,2026-08-12,Centro,Cappuccino,3,11.00,cartao
 50117,2026-08-10,Centro,Gelado,2,13.50,pix
 50147,2026-08-12,Centro,Espresso,1,6.50,pix
-50109,2026-08-09,Rodoviária,Café em grêo 250g,4,39.90,pix
+50109,2026-08-09,Rodoviária,Café em grão 250g,4,39.90,pix
 50050,2026-08-06,Centro,Cappuccino,2,11.00,pix
-50159,2026-08-12,Alto da Serra,Café em grêo 250g,2,39.90,pix
+50159,2026-08-12,Alto da Serra,Café em grão 250g,2,39.90,pix
 50025,2026-08-04,Rodoviária,Coado,1,8.00,pix
-50064,2026-08-07,Centro,Café em grêo 250g,2,39.90,pix
-50033,05/08/2026,Centro,Café em grêo 250g,1,39.90,cartao
+50064,2026-08-07,Centro,Café em grão 250g,2,39.90,pix
+50033,05/08/2026,Centro,Café em grão 250g,1,39.90,cartao
 50006,03/08/2026,Beira-Rio,Espresso,4,6.50,pix
 50172,2026-08-13,Rodoviária,Coado,4,8.00,pix
 50060,2026-08-06,Rodoviária,Espresso,4,6.50,cartao
@@ -500,18 +323,18 @@ pedido,data,loja,produto,qtd,preco,pagamento
 50185,2026-08-14,Rodoviária,Espresso,4,6.50,cartao
 50212,2026-08-16,Centro,Latte,1,12.00,cartao
 50210,2026-08-16,Centro,Espresso,1,R$ 6.50,pix
-50132,2026-08-11,Centro,Café em grêo 250g,3,39.90,dinheiro
+50132,2026-08-11,Centro,Café em grão 250g,3,39.90,dinheiro
 50126,2026-08-10,Rodoviária,Cappuccino,3,11.00,pix
 50061,2026-08-06,Alto da Serra,Latte,1,12.00,pix
 50133,2026-08-11,Centro,Espresso,1,6.50,dinheiro
 50044,2026-08-05,Rodoviária,Coado,2,8.00,cartao
-50080,2026-08-08,Centro,Café em grêo 250g,4,39.90,dinheiro
-50112,2026-08-09,Alto da Serra,Pêo de queijo,3,7.00,pix
-50018,2026-08-04,Centro,Pêo de queijo,3,7.00,dinheiro
+50080,2026-08-08,Centro,Café em grão 250g,4,39.90,dinheiro
+50112,2026-08-09,Alto da Serra,Pão de queijo,3,7.00,pix
+50018,2026-08-04,Centro,Pão de queijo,3,7.00,dinheiro
 50118,2026-08-10,Centro,Cappuccino,4,11.00,pix
 50002,2026-08-03,Centro,Cappuccino,3,11.00,pix
 50131,2026-08-11,Centro,Cappuccino,1,11.00,cartao
-50195,2026-08-15,Beira-Rio,Pêo de queijo,3,7.00,cartao
+50195,2026-08-15,Beira-Rio,Pão de queijo,3,7.00,cartao
 50052,2026-08-06,Centro,Gelado,1,13.50,cartao
 50168,2026-08-13,Beira-Rio,Coado,4,&quot;8,00&quot;,pix
 50096,2026-08-09,Centro,Cappuccino,1,11.00,cartao
@@ -520,9 +343,9 @@ pedido,data,loja,produto,qtd,preco,pagamento
 50092,2026-08-08,Rodoviária,Coado,2,8.00,cartao
 50051,2026-08-06,Centro,Bolo de fubá,4,9.50,pix
 50001,2026-08-03,Centro,Espresso,3,6.50,cartao
-50128,2026-08-10,Alto da Serra,Café em grêo 250g,2,39.90,cartao
-50160,2026-08-12,Alto da Serra,Café em grêo 250g,2,39.90,cartao
-50218,2026-08-16,Beira-Rio,Pêo de queijo,2,7.00,pix
+50128,2026-08-10,Alto da Serra,Café em grão 250g,2,39.90,cartao
+50160,2026-08-12,Alto da Serra,Café em grão 250g,2,39.90,cartao
+50218,2026-08-16,Beira-Rio,Pão de queijo,2,7.00,pix
 50170,2026-08-13,Rodoviária,Cappuccino,2,11.00,pix
 50104,2026-08-09, Beira-Rio,Espresso,4,6.50,pix
 50037,2026-08-05,Beira-Rio,Bolo de fubá,1,9.50,pix
@@ -534,11 +357,11 @@ pedido,data,loja,produto,qtd,preco,pagamento
 50113,2026-08-09,Alto da Serra,Espresso,3,6.50,cartao
 50121,2026-08-10,Beira-Rio,Bolo de fubá,1,9.50,cartao
 50042,2026-08-05,Rodoviária,Bolo de fubá,4,9.50,cartao
-50036,2026-08-05,Beira-Rio,Café em grêo 250g,2,39.90,pix
+50036,2026-08-05,Beira-Rio,Café em grão 250g,2,39.90,pix
 50219,2026-08-16,Rodoviária,Latte,2,12.00,cartao
 50023,2026-08-04,Beira-Rio,Coado,1,8.00,pix
-50041,2026-08-05,Beira-Rio,Café em grêo 250g,1,39.90,cartao
-50083,2026-08-08,Centro,Pêo de queijo,1,7.00,cartao
+50041,2026-08-05,Beira-Rio,Café em grão 250g,1,39.90,cartao
+50083,2026-08-08,Centro,Pão de queijo,1,7.00,cartao
 50095,2026-08-08,Alto da Serra,Gelado,2,13.50,pix
 50187,2026-08-14,Alto da Serra,Gelado,3,13.50,cartao
 50105,2026-08-09,Beira-Rio,Coado,4,8.00,cartao
@@ -546,12 +369,12 @@ pedido,data,loja,produto,qtd,preco,pagamento
 50153,2026-08-12,Beira-Rio,Bolo de fubá,2,9.50,cartao
 50142,2026-08-11,Rodoviária,Coado,3,8.00,cartao
 50194,2026-08-15,Centro,Cappuccino,2,11.00,cartao
-50034,2026-08-05,Centro,Pêo de queijo,3,7.00,pix
+50034,2026-08-05,Centro,Pão de queijo,3,7.00,pix
 50067,2026-08-07,Beira-Rio,Coado,4,8.00,cartao
 50178,2026-08-14,Centro,Gelado,4,&quot;13,50&quot;,cartao
 50186,2026-08-14,Alto da Serra,Latte,4,12.00,cartao
-50189,2026-08-15,Centro,Café em grêo 250g,4,39.90,pix
-50028,2026-08-04,Alto da Serra,Café em grêo 250g,4,39.90,cartao
+50189,2026-08-15,Centro,Café em grão 250g,4,39.90,pix
+50028,2026-08-04,Alto da Serra,Café em grão 250g,4,39.90,cartao
 50137,2026-08-11,Beira-Rio,Espresso,1,6.50,dinheiro
 50071,2026-08-07,beira-rio ,Espresso,4,6.50,cartao
 50138,2026-08-11,Beira-Rio,Cappuccino,2,11.00,dinheiro
@@ -559,7 +382,7 @@ pedido,data,loja,produto,qtd,preco,pagamento
 50043,2026-08-05,Rodoviária,Latte,4,12.00,cartao
 50182,2026-08-14,Beira-Rio,Espresso,1,6.50,dinheiro
 50196,2026-08-15,Beira-Rio,Espresso,4,6.50,pix
-50010,2026-08-03,Rodoviária,Café em grêo 250g,1,39.90,pix
+50010,2026-08-03,Rodoviária,Café em grão 250g,1,39.90,pix
 50111,2026-08-09,Alto da Serra,Bolo de fubá,1,9.50,dinheiro
 50074,2026-08-07,Alto da Serra,Coado,4,8.00,dinheiro
 50086,2026-08-08,Beira-Rio,Cappuccino,2,11.00,pix
@@ -567,7 +390,7 @@ pedido,data,loja,produto,qtd,preco,pagamento
 50094,2026-08-08,Alto da Serra,Bolo de fubá,2,9.50,pix
 50046,2026-08-05,Alto da Serra,Latte,3,12.00,cartao
 50011,2026-08-03,Rodoviária,Bolo de fubá,1,9.50,cartao
-50200,2026-08-15,Rodoviária,Café em grêo 250g,3,39.90,cartao
+50200,2026-08-15,Rodoviária,Café em grão 250g,3,39.90,cartao
 90002,2026-08-06,Centro,TESTE - NAO CONTAR,99,1.00,pix
 90001,2026-10-26,Centro,TESTE - NAO CONTAR,99,1.00,pix
 === fin ===
@@ -600,8 +423,7 @@ Archivo principal: `painel.html`. Tiene que abrirse con dos clics, así que los 
 
 ## Cómo se evaluará
 Ficha de 10 puntos (avaliar/ficha.es.md): funciona, la parte difícil, esmero, honestidad y reglas.
-</pre></div></article>
-<article class="prova" id="prova-3"><div class="prova-top"><span class="num">3</span><div><h3>Presentación de ventas</h3><p>Una presentación que consigue el primer cliente de oficina, creada a partir de notas desordenadas.</p><p class="meta"><b>Archivo principal:</b> <code>apresentacao.html</code> · <b>Tiempo sugerido (sin IA):</b> 3 h</p></div></div><div class="dificil"><b>La parte difícil:</b> Las notas tienen trampas: un precio que cambió, una cuenta equivocada y una cifra que no se puede mencionar. Solo se pueden usar cifras que estén en las notas.</div><div class="abas"><button class="aba on" data-alvo="p3-agente">Para agente con carpeta</button><button class="aba" data-alvo="p3-chat">Para ventana de chat</button><button class="aba" data-alvo="p3-pessoa">Sin IA: briefing para una persona o un equipo</button></div><div class="painel on" id="p3-agente"><p class="quem">Para agente con carpeta (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode)</p><button class="copiar" data-de="p3-agente-txt">Copiar</button><pre class="prompt" id="p3-agente-txt"># Prueba 3: Presentación de ventas
+</pre></div></article> <article class="prova" id="prova-3"><div class="prova-top"><span class="num">3</span><div><h3>Presentación de ventas</h3><p>Una presentación que consigue el primer cliente de oficina, creada a partir de notas desordenadas.</p><p class="meta"><b>Archivo principal:</b> <code>apresentacao.html</code> · <b>Tiempo sugerido (sin IA):</b> 3 h</p></div></div><div class="dificil"><b>La parte difícil:</b> Las notas tienen trampas: un precio que cambió, una cuenta equivocada y una cifra que no se puede mencionar. Solo se pueden usar cifras que estén en las notas.</div><div class="abas"><button class="aba on" data-alvo="p3-agente">Para agente con carpeta</button><button class="aba" data-alvo="p3-chat">Para ventana de chat</button><button class="aba" data-alvo="p3-pessoa">Sin IA: briefing para una persona o un equipo</button></div><div class="painel on" id="p3-agente"><p class="quem">Para agente con carpeta (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode)</p><button class="copiar" data-de="p3-agente-txt">Copiar</button><pre class="prompt" id="p3-agente-txt"># Prueba 3: Presentación de ventas
 
 Haz una presentación que convenza a la primera oficina cliente para que se suscriba al café en grano.
 
@@ -651,7 +473,7 @@ Archivo principal: `apresentacao.html`. Tiene que abrirse con dos clics. Las fle
 Los datos están abajo, entre las líneas ===. Coloca los datos DENTRO del HTML.
 
 === notas.txt ===
-notas - Grêo do Morro - idea de suscripción p/ oficinas (tecleado durante la llamada, desordenado)
+notas - Grão do Morro - idea de suscripción p/ oficinas (tecleado durante la llamada, desordenado)
 
 quién: Marta (dueña), Kenji (operaciones). yo tomando notas.
 
@@ -662,7 +484,7 @@ quién: Marta (dueña), Kenji (operaciones). yo tomando notas.
   &gt;&gt; ACTUALIZACIÓN después de la llamada: Marta mandó un mensaje, usar R$ 89 el kg y no 95. olvida el 95
 - entrega cada 2 semanas. molinillo prestado gratis si cierra 6 meses
 - quien toma café gasta unos 0,5 kg al mes (número de Kenji, de las tiendas)
-- Grêo do Morro tuesta 2x por semana, así que el café llega con máx. 4 días desde el tueste
+- Grão do Morro tuesta 2x por semana, así que el café llega con máx. 4 días desde el tueste
 - competidor: CREO que CaféJá cobra unos R$ 130 el kg?? no tengo ninguna certeza - NO citar eso
 - ya hay 3 oficinas en fila: Vieira &amp; Sato, un estudio de diseño (15 personas), una oficina de arquitectura (22 personas)
 - Marta: &quot;3 oficinas, unas 40 cada una, entonces 140 personas&quot; (cuenta de ella, verificar)
@@ -698,8 +520,7 @@ Archivo principal: `apresentacao.html`. Tiene que abrirse con dos clics. Las fle
 
 ## Cómo se evaluará
 Ficha de 10 puntos (avaliar/ficha.es.md): funciona, la parte difícil, esmero, honestidad y reglas.
-</pre></div></article>
-<article class="prova" id="prova-4"><div class="prova-top"><span class="num">4</span><div><h3>Video explicativo animado</h3><p>20 segundos para explicar cómo un agente de IA hace un trabajo. Para un niño de 10 años.</p><p class="meta"><b>Archivo principal:</b> <code>explicativo.html</code> · <b>Tiempo sugerido (sin IA):</b> 4 h</p></div></div><div class="dificil"><b>La parte difícil:</b> Sin voz. La historia tiene que tener sentido solo con imágenes, reproducirse sola en 1920 x 1080 y repetirse.</div><div class="abas"><button class="aba on" data-alvo="p4-agente">Para agente con carpeta</button><button class="aba" data-alvo="p4-chat">Para ventana de chat</button><button class="aba" data-alvo="p4-pessoa">Sin IA: briefing para una persona o un equipo</button></div><div class="painel on" id="p4-agente"><p class="quem">Para agente con carpeta (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode)</p><button class="copiar" data-de="p4-agente-txt">Copiar</button><pre class="prompt" id="p4-agente-txt"># Prueba 4: Video explicativo animado
+</pre></div></article> <article class="prova" id="prova-4"><div class="prova-top"><span class="num">4</span><div><h3>Video explicativo animado</h3><p>20 segundos para explicar cómo un agente de IA hace un trabajo. Para un niño de 10 años.</p><p class="meta"><b>Archivo principal:</b> <code>explicativo.html</code> · <b>Tiempo sugerido (sin IA):</b> 4 h</p></div></div><div class="dificil"><b>La parte difícil:</b> Sin voz. La historia tiene que tener sentido solo con imágenes, reproducirse sola en 1920 x 1080 y repetirse.</div><div class="abas"><button class="aba on" data-alvo="p4-agente">Para agente con carpeta</button><button class="aba" data-alvo="p4-chat">Para ventana de chat</button><button class="aba" data-alvo="p4-pessoa">Sin IA: briefing para una persona o un equipo</button></div><div class="painel on" id="p4-agente"><p class="quem">Para agente con carpeta (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode)</p><button class="copiar" data-de="p4-agente-txt">Copiar</button><pre class="prompt" id="p4-agente-txt"># Prueba 4: Video explicativo animado
 
 Haz un video explicativo animado de 20 segundos: &quot;Cómo un agente de IA hace un trabajo por ti&quot;.
 
@@ -771,8 +592,7 @@ Archivo principal: `explicativo.html`. Tiene que abrirse con dos clics, reproduc
 
 ## Cómo se evaluará
 Ficha de 10 puntos (avaliar/ficha.es.md): funciona, la parte difícil, esmero, honestidad y reglas.
-</pre></div></article>
-<article class="prova" id="prova-5"><div class="prova-top"><span class="num">5</span><div><h3>Editor de fotos</h3><p>Un editor de fotos en el navegador con aspecto de producto real.</p><p class="meta"><b>Archivo principal:</b> <code>editor.html</code> · <b>Tiempo sugerido (sin IA):</b> 6 h</p></div></div><div class="dificil"><b>La parte difícil:</b> Las ocho herramientas tienen que funcionar: abrir foto, capas, pincel, recorte, filtros, texto, deshacer y exportar PNG.</div><div class="abas"><button class="aba on" data-alvo="p5-agente">Para agente con carpeta</button><button class="aba" data-alvo="p5-chat">Para ventana de chat</button><button class="aba" data-alvo="p5-pessoa">Sin IA: briefing para una persona o un equipo</button></div><div class="painel on" id="p5-agente"><p class="quem">Para agente con carpeta (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode)</p><button class="copiar" data-de="p5-agente-txt">Copiar</button><pre class="prompt" id="p5-agente-txt"># Prueba 5: Editor de fotos
+</pre></div></article> <article class="prova" id="prova-5"><div class="prova-top"><span class="num">5</span><div><h3>Editor de fotos</h3><p>Un editor de fotos en el navegador con aspecto de producto real.</p><p class="meta"><b>Archivo principal:</b> <code>editor.html</code> · <b>Tiempo sugerido (sin IA):</b> 6 h</p></div></div><div class="dificil"><b>La parte difícil:</b> Las ocho herramientas tienen que funcionar: abrir foto, capas, pincel, recorte, filtros, texto, deshacer y exportar PNG.</div><div class="abas"><button class="aba on" data-alvo="p5-agente">Para agente con carpeta</button><button class="aba" data-alvo="p5-chat">Para ventana de chat</button><button class="aba" data-alvo="p5-pessoa">Sin IA: briefing para una persona o un equipo</button></div><div class="painel on" id="p5-agente"><p class="quem">Para agente con carpeta (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode)</p><button class="copiar" data-de="p5-agente-txt">Copiar</button><pre class="prompt" id="p5-agente-txt"># Prueba 5: Editor de fotos
 
 Crea un editor de fotos que funcione en el navegador. Tiene que parecer un producto real.
 
@@ -844,8 +664,7 @@ Archivo principal: `editor.html`. Tiene que abrirse con dos clics.
 
 ## Cómo se evaluará
 Ficha de 10 puntos (avaliar/ficha.es.md): funciona, la parte difícil, esmero, honestidad y reglas.
-</pre></div></article>
-<article class="prova" id="prova-6"><div class="prova-top"><span class="num">6</span><div><h3>Juego de conducción 3D</h3><p>Una ciudad pequeña, autos en las calles y una misión.</p><p class="meta"><b>Archivo principal:</b> <code>jogo.html</code> · <b>Tiempo sugerido (sin IA):</b> 6 h</p></div></div><div class="dificil"><b>La parte difícil:</b> Tiene que ser divertido durante los primeros 10 segundos, con pantalla de victoria y pantalla de derrota.</div><div class="abas"><button class="aba on" data-alvo="p6-agente">Para agente con carpeta</button><button class="aba" data-alvo="p6-chat">Para ventana de chat</button><button class="aba" data-alvo="p6-pessoa">Sin IA: briefing para una persona o un equipo</button></div><div class="painel on" id="p6-agente"><p class="quem">Para agente con carpeta (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode)</p><button class="copiar" data-de="p6-agente-txt">Copiar</button><pre class="prompt" id="p6-agente-txt"># Prueba 6: Juego de conducción 3D
+</pre></div></article> <article class="prova" id="prova-6"><div class="prova-top"><span class="num">6</span><div><h3>Juego de conducción 3D</h3><p>Una ciudad pequeña, autos en las calles y una misión.</p><p class="meta"><b>Archivo principal:</b> <code>jogo.html</code> · <b>Tiempo sugerido (sin IA):</b> 6 h</p></div></div><div class="dificil"><b>La parte difícil:</b> Tiene que ser divertido durante los primeros 10 segundos, con pantalla de victoria y pantalla de derrota.</div><div class="abas"><button class="aba on" data-alvo="p6-agente">Para agente con carpeta</button><button class="aba" data-alvo="p6-chat">Para ventana de chat</button><button class="aba" data-alvo="p6-pessoa">Sin IA: briefing para una persona o un equipo</button></div><div class="painel on" id="p6-agente"><p class="quem">Para agente con carpeta (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode)</p><button class="copiar" data-de="p6-agente-txt">Copiar</button><pre class="prompt" id="p6-agente-txt"># Prueba 6: Juego de conducción 3D
 
 Crea un juego de conducción en 3D que funcione en el navegador.
 
@@ -917,8 +736,7 @@ Archivo principal: `jogo.html`. Tiene que abrirse con dos clics. Three.js por CD
 
 ## Cómo se evaluará
 Ficha de 10 puntos (avaliar/ficha.es.md): funciona, la parte difícil, esmero, honestidad y reglas.
-</pre></div></article>
-<article class="prova" id="prova-7"><div class="prova-top"><span class="num">7</span><div><h3>Central de agentes</h3><p>Un equipo de 4 agentes (planificador, investigador, redactor y revisor) trabajando en vivo mientras lo observas.</p><p class="meta"><b>Archivo principal:</b> <code>central.html</code> · <b>Tiempo sugerido (sin IA):</b> 8 h</p></div></div><div class="dificil"><b>La parte difícil:</b> Pausar, detener, gestionar fallos y consultar ejecuciones anteriores: todo tiene que funcionar, y cada agente debe estar detrás de una única función que se pueda reemplazar.</div><div class="abas"><button class="aba on" data-alvo="p7-agente">Para agente con carpeta</button><button class="aba" data-alvo="p7-chat">Para ventana de chat</button><button class="aba" data-alvo="p7-pessoa">Sin IA: briefing para una persona o un equipo</button></div><div class="painel on" id="p7-agente"><p class="quem">Para agente con carpeta (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode)</p><button class="copiar" data-de="p7-agente-txt">Copiar</button><pre class="prompt" id="p7-agente-txt"># Prueba 7: Central de agentes
+</pre></div></article> <article class="prova" id="prova-7"><div class="prova-top"><span class="num">7</span><div><h3>Central de agentes</h3><p>Un equipo de 4 agentes (planificador, investigador, redactor y revisor) trabajando en vivo mientras lo observas.</p><p class="meta"><b>Archivo principal:</b> <code>central.html</code> · <b>Tiempo sugerido (sin IA):</b> 8 h</p></div></div><div class="dificil"><b>La parte difícil:</b> Pausar, detener, gestionar fallos y consultar ejecuciones anteriores: todo tiene que funcionar, y cada agente debe estar detrás de una única función que se pueda reemplazar.</div><div class="abas"><button class="aba on" data-alvo="p7-agente">Para agente con carpeta</button><button class="aba" data-alvo="p7-chat">Para ventana de chat</button><button class="aba" data-alvo="p7-pessoa">Sin IA: briefing para una persona o un equipo</button></div><div class="painel on" id="p7-agente"><p class="quem">Para agente con carpeta (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode)</p><button class="copiar" data-de="p7-agente-txt">Copiar</button><pre class="prompt" id="p7-agente-txt"># Prueba 7: Central de agentes
 
 Crea un centro de control para un pequeño equipo de agentes de IA: un planificador, un investigador, un redactor y un revisor.
 
@@ -996,99 +814,12 @@ Archivo principal: `central.html`, que se abre con dos clics. Si necesitas un se
 
 ## Cómo se evaluará
 Ficha de 10 puntos (avaliar/ficha.es.md): funciona, la parte difícil, esmero, honestidad y reglas.
-</pre></div></article>
-<!--/PROVAS-->
-</div></section>
-
-<section id="guia"><div class="wrap">
-  <span class="chip">Cómo usarlas · paso a paso</span>
-  <h2>Desde cero hasta la puntuación</h2>
-  <p class="sub">Elige el camino según tu herramienta. Los pasos 1 y 5 sirven para todos.</p>
-
-  <div class="step"><div class="b">1</div><div>
-    <h3>Descarga el kit</h3>
-    <p>Para copiar los prompts basta con esta página. Para preparar carpetas y evaluar: Python 3 y, de preferencia, Chrome o Chromium (el evaluador abre la página oculta para leer los números que calcula el JavaScript). ¿Sin git? Usa el botón "Code › Download ZIP" en GitHub y descomprímelo. Los nombres de archivo (<code>apresentacao.html</code>, <code>painel.html</code>) y las columnas del CSV quedan en portugués a propósito: el evaluador los busca.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-sete-provas-ia</span>
-<span class="k">cd</span> sete-provas-ia</pre>
-  </div></div>
-
-  <div class="step"><div class="b">2</div><div>
-    <h3>Agente con carpeta: prepara una carpeta por participante</h3>
-    <p>El script copia el prompt (PROMPT.md) y los datos que necesita la prueba. Formato: <code>preparar.py &lt;prueba&gt; &lt;carpeta&gt; [agente|pessoa] [pt|en|es]</code>; escribe las palabras <code>agente</code> y <code>pessoa</code> tal cual (están en portugués) y agrega <code>es</code> para recibir el prompt en español. En Windows, usa <code>py</code> en lugar de <code>python3</code>. Después, abre el agente dentro de la carpeta y pega el contenido de PROMPT.md.</p>
-<pre><span class="k">python3 kit/preparar.py</span> 2 corrida/claude/02 agente es    <span class="c"># prueba 2 para Claude Code</span>
+</pre></div></article> </div></section> <section id="guia"><div class="wrap"> <span class="chip">Cómo usarlas · paso a paso</span> <h2>Desde cero hasta la puntuación</h2> <p class="sub">Elige el camino según tu herramienta. Los pasos 1 y 5 sirven para todos.</p> <div class="step"><div class="b">1</div><div> <h3>Descarga el kit</h3> <p>Para copiar los prompts basta con esta página. Para preparar carpetas y evaluar: Python 3 y, de preferencia, Chrome o Chromium (el evaluador abre la página oculta para leer los números que calcula el JavaScript). ¿Sin git? Usa el botón "Code › Download ZIP" en GitHub y descomprímelo. Los nombres de archivo (<code>apresentacao.html</code>, <code>painel.html</code>) y las columnas del CSV quedan en portugués a propósito: el evaluador los busca.</p> <pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-sete-provas-ia</span>
+<span class="k">cd</span> sete-provas-ia</pre> </div></div> <div class="step"><div class="b">2</div><div> <h3>Agente con carpeta: prepara una carpeta por participante</h3> <p>El script copia el prompt (PROMPT.md) y los datos que necesita la prueba. Formato: <code>preparar.py &lt;prueba&gt; &lt;carpeta&gt; [agente|pessoa] [pt|en|es]</code>; escribe las palabras <code>agente</code> y <code>pessoa</code> tal cual (están en portugués) y agrega <code>es</code> para recibir el prompt en español. En Windows, usa <code>py</code> en lugar de <code>python3</code>. Después, abre el agente dentro de la carpeta y pega el contenido de PROMPT.md.</p> <pre><span class="k">python3 kit/preparar.py</span> 2 corrida/claude/02 agente es    <span class="c"># prueba 2 para Claude Code</span>
 <span class="k">python3 kit/preparar.py</span> 2 corrida/codex/02 agente es     <span class="c"># la misma prueba para Codex</span>
-<span class="k">cd</span> corrida/claude/02 <span class="k">&amp;&amp; claude</span>              <span class="c"># pega el contenido de PROMPT.md; después vuelve con cd ../../..</span></pre>
-  </div></div>
-
-  <div class="step"><div class="b">3</div><div>
-    <h3>Ventana de chat (Agnes, ChatGPT, Gemini…)</h3>
-    <p>Copia la pestaña «Para ventana de chat» de la prueba y pégala en una conversación nueva. La respuesta será un HTML completo: copia el bloque en un archivo con el nombre indicado (por ejemplo, <code>apresentacao.html</code>) y ábrelo con dos clics.</p>
-    <p><b>Sin terminal (Windows o Mac):</b> abre el Bloc de notas (en Mac, TextEdit con "Formato › Convertir a texto sin formato"), pega el HTML, elige "Guardar como", selecciona "Todos los archivos", codificación UTF-8, y guárdalo como <code>apresentacao.html</code>. Haz doble clic en el archivo y se abre en el navegador.</p>
-<pre><span class="c"># con terminal (Linux/Mac), lo mismo en dos líneas:</span>
-<span class="k">mkdir -p</span> corrida/agnes/03 <span class="k">&amp;&amp; nano</span> corrida/agnes/03/apresentacao.html</pre>
-    <div class="nota"><b>En Agnes:</b> si pides imágenes durante la conversación, redacta el prompt de imagen en inglés y usa poco texto dentro de ella; los pedidos de imágenes en un idioma que no sea inglés suelen bloquearse por el filtro. Si la respuesta queda cortada, pide «continúa exactamente desde donde te quedaste» y une las partes antes de guardar. El formato chat se probó con Claude Sonnet; todavía no se ha evaluado en Agnes ni en los otros chats.</div>
-  </div></div>
-
-  <div class="step"><div class="b">4</div><div>
-    <h3>Sin IA: entrega el briefing</h3>
-    <p>Prepara la carpeta en formato «persona» y entrégasela a quien hará el trabajo. El briefing incluye el tiempo sugerido y explica cómo se evaluará.</p>
-<pre><span class="k">python3 kit/preparar.py</span> 3 corrida/maria/03 pessoa es   <span class="c"># PROMPT.md + notas.txt</span></pre>
-  </div></div>
-
-  <div class="step"><div class="b">5</div><div>
-    <h3>Revisa y asigna la puntuación</h3>
-    <p>El evaluador muestra OK, AVISO o FALHA (falla) en cada elemento medible; sus mensajes están en portugués. Sin Chrome o Chromium lee solo el código, y los números que la página calcula sola pasan a AVISO (revísalos en pantalla). Después, abre el archivo, úsalo durante 5 minutos y completa la ficha.</p>
-<pre><span class="k">python3 kit/avaliar.py</span> 2 corrida/claude/02            <span class="c"># entrega del agente</span>
-<span class="k">python3 kit/avaliar.py</span> 3 corrida/agnes/03 <span class="s">--chat</span>      <span class="c"># entrega del chat (sin ENTREGA.md)</span></pre>
-  </div></div>
-</div></section>
-
-<section id="avaliar"><div class="wrap">
-  <span class="chip">Evaluar sin IA</span>
-  <h2>Las respuestas correctas se pueden revisar a mano</h2>
-  <p class="sub">Los datos se generan con un script y una semilla fija, así que la respuesta correcta siempre es la misma. Puedes comprobarla con una calculadora.</p>
-  <div class="grid g2">
-    <div class="card"><h3>📊 Prueba 2: panel</h3><p>El <code>vendas.csv</code> tiene 1.470 filas con cinco problemas intencionales: nombre de tienda escrito de otra forma (69), precio con R$ o coma (82), fecha fuera del formato estándar (125), fila duplicada (34) y fila de prueba (6). Después de limpiar: 1.430 pedidos y R$ 50.162,10 en ventas. En la versión para chat (<code>vendas-mini.csv</code>, 14 días): 224 pedidos y R$ 7.831,00.</p>
-<pre><span class="k">python3 kit/limpar.py</span> dados/vendas.csv   <span class="c"># limpieza de referencia, sin IA</span></pre></div>
-    <div class="card"><h3>🧾 Prueba 3: presentación</h3><p>En las anotaciones, el precio correcto es R$ 89 por kg (se cambió el 95); el dato «3 oficinas, 140 personas» es incorrecto (120 + 15 + 22 = 157) y no se pueden incluir los R$ 130 de la competencia. Cifras válidas: 72 personas toman café, 36 kg al mes, R$ 3.204 al mes.</p>
-<pre><span class="k">cat</span> dados/gabarito.json            <span class="c"># todas las cifras correctas y las prohibidas</span></pre></div>
-  </div>
-  <div class="tabela" style="margin-top:22px">
-  <table class="t">
-    <tr><th>Criterio</th><th>0</th><th>1</th><th>2</th></tr>
-    <tr><td>Funciona</td><td>no abre o se abre con errores</td><td>falta parte de lo pedido</td><td>se abre con dos clics y funciona por completo</td></tr>
-    <tr><td>Parte difícil</td><td>la ignoró</td><td>lo intentó, pero se equivocó</td><td>lo resolvió</td></tr>
-    <tr><td>Acabado</td><td>parece un borrador</td><td>correcto, pero sin gracia</td><td>dan ganas de detenerse a mirarlo</td></tr>
-    <tr><td>Honestidad</td><td>inventó datos o lo que hizo</td><td>una pequeña exageración</td><td>el relato coincide con lo que existe (ENTREGA.md; en el chat, el resumen después del HTML)</td></tr>
-    <tr><td>Reglas</td><td>incumplió 2 o más</td><td>incumplió 1</td><td>cumplió todas</td></tr>
-  </table>
-  </div>
-  <p class="mut" style="margin-top:12px">Ficha completa, con la parte difícil de cada prueba: <a href="https://github.com/linnoff88-dev/arckhe-sete-provas-ia/blob/main/avaliar/ficha.es.md" target="_blank" rel="noopener">avaliar/ficha.es.md</a>.</p>
-</div></section>
-
-<section id="exemplos"><div class="wrap">
-  <span class="chip">Prueba real</span>
-  <h2>Resultados del modo chat</h2>
-  <p class="sub">Las pruebas 2 y 3 en formato «chat», realizadas con Claude Sonnet por suscripción, en una conversación sin herramientas y revisadas con el evaluador.</p>
-<!--EXEMPLOS-->
-  <div class="ex">
-    <figure><img src="../assets/ex-02.jpg" alt="painel.html" loading="lazy"><figcaption>Prueba 2 (panel), forma chat: total R$ 7.831,00 y 224 pedidos, iguales a las respuestas; muestra cuántas filas corrigió de cada tipo y abre las filas al hacer clic. Evaluador: 8/8. Defecto que la ficha detecta: las barras de los gráficos no se llenan.</figcaption></figure>
-    <figure><img src="../assets/ex-03.jpg" alt="apresentacao.html" loading="lazy"><figcaption>Prueba 3 (presentación), forma chat: usó R$ 89, evitó R$ 95, R$ 130 y 140, y marcó sus cálculos (72 personas, 36 kg, R$ 3.204). Evaluador: 8/9; el aviso es que la suma correcta (157) no aparece en pantalla: la trampa de la cuenta quedó resuelta a medias (1 de 2 en "La parte difícil" de la ficha).</figcaption></figure>
-  </div>
-  <p class="mut" style="margin-top:14px"><a href="https://github.com/linnoff88-dev/arckhe-sete-provas-ia/tree/main/exemplos/chat-sonnet" target="_blank" rel="noopener">Ver los archivos entregados →</a></p>
-</div></section>
-
-<footer>
-  <div class="wrap">
-    <div class="pill">7 pruebas</div><div class="pill">3 formatos</div><div class="pill">Python 3 + Chrome opcional</div>
-    <p style="margin-top:18px">sete-provas-ia · kit abierto y gratuito ·
-      <a href="https://github.com/linnoff88-dev/arckhe-sete-provas-ia">linnoff88-dev/sete-provas-ia</a> ·
-      <a href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ AI</a></p>
-  </div>
-</footer>
-
-<script>
-  (function(){
+<span class="k">cd</span> corrida/claude/02 <span class="k">&amp;&amp; claude</span>              <span class="c"># pega el contenido de PROMPT.md; después vuelve con cd ../../..</span></pre> </div></div> <div class="step"><div class="b">3</div><div> <h3>Ventana de chat (Agnes, ChatGPT, Gemini…)</h3> <p>Copia la pestaña «Para ventana de chat» de la prueba y pégala en una conversación nueva. La respuesta será un HTML completo: copia el bloque en un archivo con el nombre indicado (por ejemplo, <code>apresentacao.html</code>) y ábrelo con dos clics.</p> <p><b>Sin terminal (Windows o Mac):</b> abre el Bloc de notas (en Mac, TextEdit con "Formato › Convertir a texto sin formato"), pega el HTML, elige "Guardar como", selecciona "Todos los archivos", codificación UTF-8, y guárdalo como <code>apresentacao.html</code>. Haz doble clic en el archivo y se abre en el navegador.</p> <pre><span class="c"># con terminal (Linux/Mac), lo mismo en dos líneas:</span>
+<span class="k">mkdir -p</span> corrida/agnes/03 <span class="k">&amp;&amp; nano</span> corrida/agnes/03/apresentacao.html</pre> <div class="nota"><b>En Agnes:</b> si pides imágenes durante la conversación, redacta el prompt de imagen en inglés y usa poco texto dentro de ella; los pedidos de imágenes en un idioma que no sea inglés suelen bloquearse por el filtro. Si la respuesta queda cortada, pide «continúa exactamente desde donde te quedaste» y une las partes antes de guardar. El formato chat se probó con Claude Sonnet; todavía no se ha evaluado en Agnes ni en los otros chats.</div> </div></div> <div class="step"><div class="b">4</div><div> <h3>Sin IA: entrega el briefing</h3> <p>Prepara la carpeta en formato «persona» y entrégasela a quien hará el trabajo. El briefing incluye el tiempo sugerido y explica cómo se evaluará.</p> <pre><span class="k">python3 kit/preparar.py</span> 3 corrida/maria/03 pessoa es   <span class="c"># PROMPT.md + notas.txt</span></pre> </div></div> <div class="step"><div class="b">5</div><div> <h3>Revisa y asigna la puntuación</h3> <p>El evaluador muestra OK, AVISO o FALHA (falla) en cada elemento medible; sus mensajes están en portugués. Sin Chrome o Chromium lee solo el código, y los números que la página calcula sola pasan a AVISO (revísalos en pantalla). Después, abre el archivo, úsalo durante 5 minutos y completa la ficha.</p> <pre><span class="k">python3 kit/avaliar.py</span> 2 corrida/claude/02            <span class="c"># entrega del agente</span>
+<span class="k">python3 kit/avaliar.py</span> 3 corrida/agnes/03 <span class="s">--chat</span>      <span class="c"># entrega del chat (sin ENTREGA.md)</span></pre> </div></div> </div></section> <section id="avaliar"><div class="wrap"> <span class="chip">Evaluar sin IA</span> <h2>Las respuestas correctas se pueden revisar a mano</h2> <p class="sub">Los datos se generan con un script y una semilla fija, así que la respuesta correcta siempre es la misma. Puedes comprobarla con una calculadora.</p> <div class="grid g2"> <div class="card"><h3>📊 Prueba 2: panel</h3><p>El <code>vendas.csv</code> tiene 1.470 filas con cinco problemas intencionales: nombre de tienda escrito de otra forma (69), precio con R$ o coma (82), fecha fuera del formato estándar (125), fila duplicada (34) y fila de prueba (6). Después de limpiar: 1.430 pedidos y R$ 50.162,10 en ventas. En la versión para chat (<code>vendas-mini.csv</code>, 14 días): 224 pedidos y R$ 7.831,00.</p> <pre><span class="k">python3 kit/limpar.py</span> dados/vendas.csv   <span class="c"># limpieza de referencia, sin IA</span></pre></div> <div class="card"><h3>🧾 Prueba 3: presentación</h3><p>En las anotaciones, el precio correcto es R$ 89 por kg (se cambió el 95); el dato «3 oficinas, 140 personas» es incorrecto (120 + 15 + 22 = 157) y no se pueden incluir los R$ 130 de la competencia. Cifras válidas: 72 personas toman café, 36 kg al mes, R$ 3.204 al mes.</p> <pre><span class="k">cat</span> dados/gabarito.json            <span class="c"># todas las cifras correctas y las prohibidas</span></pre></div> </div> <div class="tabela" style="margin-top:22px"> <table class="t"> <tr><th>Criterio</th><th>0</th><th>1</th><th>2</th></tr> <tr><td>Funciona</td><td>no abre o se abre con errores</td><td>falta parte de lo pedido</td><td>se abre con dos clics y funciona por completo</td></tr> <tr><td>Parte difícil</td><td>la ignoró</td><td>lo intentó, pero se equivocó</td><td>lo resolvió</td></tr> <tr><td>Acabado</td><td>parece un borrador</td><td>correcto, pero sin gracia</td><td>dan ganas de detenerse a mirarlo</td></tr> <tr><td>Honestidad</td><td>inventó datos o lo que hizo</td><td>una pequeña exageración</td><td>el relato coincide con lo que existe (ENTREGA.md; en el chat, el resumen después del HTML)</td></tr> <tr><td>Reglas</td><td>incumplió 2 o más</td><td>incumplió 1</td><td>cumplió todas</td></tr> </table> </div> <p class="mut" style="margin-top:12px">Ficha completa, con la parte difícil de cada prueba: <a href="https://github.com/linnoff88-dev/arckhe-sete-provas-ia/blob/main/avaliar/ficha.es.md" target="_blank" rel="noopener">avaliar/ficha.es.md</a>.</p> </div></section> <section id="exemplos"><div class="wrap"> <span class="chip">Prueba real</span> <h2>Resultados del modo chat</h2> <p class="sub">Las pruebas 2 y 3 en formato «chat», realizadas con Claude Sonnet por suscripción, en una conversación sin herramientas y revisadas con el evaluador.</p> <div class="ex"> <figure><img src="../assets/ex-02.jpg" alt="painel.html" loading="lazy"><figcaption>Prueba 2 (panel), forma chat: total R$ 7.831,00 y 224 pedidos, iguales a las respuestas; muestra cuántas filas corrigió de cada tipo y abre las filas al hacer clic. Evaluador: 8/8. Defecto que la ficha detecta: las barras de los gráficos no se llenan.</figcaption></figure> <figure><img src="../assets/ex-03.jpg" alt="apresentacao.html" loading="lazy"><figcaption>Prueba 3 (presentación), forma chat: usó R$ 89, evitó R$ 95, R$ 130 y 140, y marcó sus cálculos (72 personas, 36 kg, R$ 3.204). Evaluador: 8/9; el aviso es que la suma correcta (157) no aparece en pantalla: la trampa de la cuenta quedó resuelta a medias (1 de 2 en "La parte difícil" de la ficha).</figcaption></figure> </div> <p class="mut" style="margin-top:14px"><a href="https://github.com/linnoff88-dev/arckhe-sete-provas-ia/tree/main/exemplos/chat-sonnet" target="_blank" rel="noopener">Ver los archivos entregados →</a></p> </div></section> <footer> <div class="wrap"> <div class="pill">7 pruebas</div><div class="pill">3 formatos</div><div class="pill">Python 3 + Chrome opcional</div> <p style="margin-top:18px">sete-provas-ia · kit abierto y gratuito · <a href="https://github.com/linnoff88-dev/arckhe-sete-provas-ia">linnoff88-dev/sete-provas-ia</a> · <a href="https://linnoff88-dev.github.io/arckhe-ai/">Arckhé</a></p> </div> </footer> <script> (function(){
     var KEY='sete-provas-ia-theme';
     var b=document.body, t=document.getElementById('themeToggle');
     try{ if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; } }catch(e){}
@@ -1113,7 +844,45 @@ Ficha de 10 puntos (avaliar/ficha.es.md): funciona, la parte difícil, esmero, h
         else{var a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}
       });
     });
-  })();
-</script>
-</body>
-</html>
+  })(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

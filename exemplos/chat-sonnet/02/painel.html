@@ -1,261 +1,72 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Painel de Vendas · 4 cafeterias</title>
-<style>
-:root{
-  --bg:#150e0a; --bg2:#1d1410; --card:#251a14; --line:#3a2a20;
-  --cream:#f7ecda; --mut:#b9a58f; --caramel:#f0a842; --caramel2:#ffcf7a;
-  --c1:#f0a842; --c2:#5fd0c0; --c3:#ef7d6b; --c4:#9a8cf0;
-  --ok:#8fd694;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
-  background:radial-gradient(1200px 600px at 80% -10%,#3b2415 0%,transparent 60%),var(--bg);
-  color:var(--cream);line-height:1.4;min-height:100vh;padding-bottom:60px;
-}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
-button:focus-visible{outline:3px solid var(--caramel2);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header.top{display:flex;align-items:center;gap:14px;padding:18px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;flex:1;min-width:220px}
-.brand b{font-size:18px;letter-spacing:.3px}
-.brand small{display:block;color:var(--mut);font-size:13px}
-.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--caramel),#b9631f);display:grid;place-items:center;font-size:22px}
-.xbtn{border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px;color:var(--mut);background:var(--bg2)}
-.xbtn kbd{font-family:monospace;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px}
-.xbtn[aria-pressed="true"]{background:var(--caramel);color:#1a0f08;border-color:var(--caramel)}
-
-/* HERO */
-.hero{
-  position:relative;overflow:hidden;border-radius:28px;padding:36px 34px;margin-top:6px;
-  background:linear-gradient(135deg,#3a2112 0%,#241610 55%,#1b120d 100%);
-  border:1px solid #4a3220;display:grid;grid-template-columns:1fr 240px;gap:20px;align-items:center;
-}
-.hero::before{
-  content:"";position:absolute;width:520px;height:520px;right:-120px;top:-220px;border-radius:50%;
-  background:radial-gradient(circle,rgba(240,168,66,.35),transparent 65%);animation:glow 6s ease-in-out infinite;
-}
-@keyframes glow{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.18);opacity:1}}
-.hero .lbl{color:var(--caramel2);font-size:14px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
-.big{display:block;font-size:clamp(44px,8.5vw,92px);font-weight:800;letter-spacing:-2px;line-height:1.05;margin:6px 0 10px;
-  background:linear-gradient(180deg,#fff3dc,var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent;
-  font-variant-numeric:tabular-nums;border-radius:12px}
-.big:hover{filter:brightness(1.12)}
-.hint{font-size:13px;color:var(--mut)}
-.hint u{text-decoration-style:dotted}
-.resumo{margin-top:16px;font-size:17px;max-width:620px;position:relative}
-.resumo b{color:var(--caramel2)}
-.art{position:relative;width:240px;height:220px;justify-self:center}
-.art svg{width:100%;height:100%}
-.steam path{fill:none;stroke:#f7ecda;stroke-width:5;stroke-linecap:round;opacity:0;animation:steam 3.2s ease-in-out infinite}
-.steam path:nth-child(2){animation-delay:.9s}.steam path:nth-child(3){animation-delay:1.8s}
-@keyframes steam{0%{opacity:0;transform:translateY(14px)}35%{opacity:.7}100%{opacity:0;transform:translateY(-22px)}}
-
-/* KPIs */
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;transition:transform .18s,border-color .18s}
-.kpi:hover{transform:translateY(-3px);border-color:var(--caramel)}
-.kpi span{display:block;color:var(--mut);font-size:13px}
-.kpi strong{display:block;font-size:30px;margin-top:4px;font-variant-numeric:tabular-nums}
-.kpi em{font-style:normal;font-size:12px;color:var(--caramel2)}
-
-/* CARDS */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
-.card.wide{grid-column:1/-1}
-.card h2{font-size:18px;margin-bottom:2px}
-.card p.sub{color:var(--mut);font-size:13px;margin-bottom:16px}
-.bars{display:flex;flex-direction:column;gap:6px;position:relative}
-.bar{display:grid;grid-template-columns:132px 1fr 96px;align-items:center;gap:10px;padding:6px 8px;border-radius:12px;transition:background .15s}
-.bar:hover{background:rgba(255,255,255,.06)}
-.bar .n{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track{height:14px;border-radius:99px;background:#33241b;overflow:hidden}
-.fill{height:100%;width:0;border-radius:99px;background:var(--col,var(--caramel));transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
-.go .fill{width:var(--w)}
-.bar .v{text-align:right;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
-.bar .v i{display:block;font-style:normal;font-weight:400;color:var(--mut);font-size:11px}
-.days{display:flex;align-items:flex-end;gap:6px;height:230px;position:relative;padding-top:8px}
-.day{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;border-radius:10px;min-width:0}
-.day:hover{background:rgba(255,255,255,.06)}
-.day .col{width:78%;max-width:44px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--caramel2),#b9631f);height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
-.go .day .col{height:var(--h)}
-.day.best .col{background:linear-gradient(180deg,#fff,var(--caramel))}
-.day .val{font-size:10.5px;color:var(--mut);font-variant-numeric:tabular-nums}
-.day .dn{font-size:11px;color:var(--cream);text-align:center;line-height:1.15}
-.day .dn small{display:block;color:var(--mut);font-size:10px}
-.stack{display:flex;height:34px;border-radius:12px;overflow:hidden;gap:3px}
-.stack button{height:100%;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1);background:var(--col);display:grid;place-items:center;color:#1a0f08;font-weight:700;font-size:13px;min-width:0}
-.go .stack button{width:var(--w)}
-.stack button:hover{filter:brightness(1.15)}
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.legend button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:7px 12px;border-radius:99px;font-size:13px}
-.legend button:hover{border-color:var(--caramel)}
-.legend i{width:10px;height:10px;border-radius:50%;background:var(--col)}
-
-/* LIMPEZA */
-.clean h2{font-size:22px;margin:34px 0 4px}
-.clean>p{color:var(--mut);margin-bottom:14px;max-width:760px}
-.fix{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.fix button{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px;transition:border-color .15s,transform .15s}
-.fix button:hover{border-color:var(--caramel);transform:translateY(-2px)}
-.fix b{font-size:32px;color:var(--caramel2);display:block}
-.fix span{font-size:14px;display:block}
-.fix small{color:var(--mut);font-size:12px;display:block;margin-top:4px}
-.recon{margin-top:14px;font-size:14px;color:var(--mut);background:var(--bg2);border:1px dashed var(--line);border-radius:14px;padding:12px 16px}
-.recon b{color:var(--ok)}
-
-/* DRAWER */
-.veil{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
-.veil.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(780px,100%);background:var(--bg2);border-left:1px solid var(--line);
-  transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:30;display:flex;flex-direction:column}
-.drawer.on{transform:none}
-.dh{padding:20px 22px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
-.dh div{flex:1}
-.dh h3{font-size:20px}
-.dh p{color:var(--mut);font-size:14px;margin-top:2px}
-.dh p b{color:var(--caramel2)}
-.close{border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
-.db{overflow:auto;flex:1;padding:0 22px 30px}
-table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
-th{position:sticky;top:0;background:var(--bg2);text-align:left;color:var(--mut);font-weight:600;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:7px 8px;border-bottom:1px solid #2b1f17;white-space:nowrap}
-td.r,th.r{text-align:right}
-tr:hover td{background:rgba(255,255,255,.04)}
-tfoot td{font-weight:700;color:var(--caramel2);border-top:2px solid var(--line);position:sticky;bottom:0;background:var(--bg2)}
-.old{color:var(--c3);text-decoration:line-through;text-decoration-color:rgba(239,125,107,.5)}
-.new{color:var(--ok)}
-code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--mut)}
-
-/* RAIO-X */
-.rx{position:relative}
-body.xray [data-xr]{outline:2px dashed var(--xc);outline-offset:3px}
-body.xray [data-xr="img"]{--xc:#697B93}
-body.xray [data-xr="anim"]{--xc:#f472b6}
-body.xray [data-xr]::after{content:attr(data-xl);position:absolute;left:0;top:0;transform:translateY(-100%);
-  font:700 10px/1 ui-monospace,monospace;background:var(--xc);color:#000;padding:3px 6px;border-radius:4px 4px 0 0;z-index:15;pointer-events:none;white-space:nowrap}
-.xleg{display:none;position:fixed;left:16px;bottom:16px;z-index:40;background:#000c;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:12px}
-body.xray .xleg{display:block}
-.xleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 5px 0 10px;vertical-align:middle}
-
-footer{color:var(--mut);font-size:12px;text-align:center;margin-top:34px}
-
-@media(max-width:860px){
-  .hero{grid-template-columns:1fr;padding:26px 22px}.art{display:none}
-  .kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}
-  .bar{grid-template-columns:104px 1fr 84px}
-}
-@media(max-width:520px){.day .val{display:none}.days{gap:3px}}
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .steam path{opacity:.5}
-}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand"><div class="logo">☕</div><div><b>Painel de Vendas</b><small id="periodo">4 cafeterias</small></div></div>
-    <button class="xbtn" id="xbtn" aria-pressed="false" title="Mostra contornos das imagens e animações">Raio-X<kbd>X</kbd></button>
-  </header>
-
-  <section class="hero" id="hero">
-    <div style="position:relative">
-      <div class="lbl">Faturamento total do período</div>
-      <button class="big rx" id="total" data-xr="anim" data-xl="ANIM · contador subindo" aria-label="Faturamento total, clique para ver todas as linhas">R$ 0,00</button>
-      <div class="hint">👆 <u>Clique no número</u> para ver as linhas que o formam. Vale para tudo na página.</div>
-      <div class="resumo" id="resumo"></div>
-    </div>
-    <div class="art rx" data-xr="img" data-xl="IMG · xícara em SVG">
-      <svg viewBox="0 0 240 220" aria-hidden="true">
-        <defs>
-          <linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3dc"/><stop offset="1" stop-color="#e2b676"/></linearGradient>
-          <linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4426"/><stop offset="1" stop-color="#3b1f10"/></linearGradient>
-        </defs>
-        <ellipse cx="116" cy="196" rx="96" ry="14" fill="#000" opacity=".35"/>
-        <ellipse cx="116" cy="186" rx="92" ry="15" fill="#e2b676"/>
-        <ellipse cx="116" cy="183" rx="92" ry="13" fill="url(#gc)"/>
-        <path d="M168 104h18a24 24 0 0 1 0 48h-26" fill="none" stroke="url(#gc)" stroke-width="12" stroke-linecap="round"/>
-        <path d="M46 96h128v42a50 46 0 0 1-50 46h-28a50 46 0 0 1-50-46z" fill="url(#gc)"/>
-        <ellipse cx="110" cy="96" rx="64" ry="13" fill="#caa069"/>
-        <ellipse cx="110" cy="98" rx="57" ry="10" fill="url(#gk)"/>
-        <path d="M84 98q14-6 26 0t26 0" fill="none" stroke="#e9b977" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-        <g class="steam"><path d="M86 76q-12-16 0-30t0-26"/><path d="M112 72q-12-16 0-30t0-26"/><path d="M138 76q-12-16 0-30t0-26"/></g>
-      </svg>
-    </div>
-  </section>
-
-  <section class="kpis" id="kpis"></section>
-
-  <section class="grid" id="charts">
-    <div class="card"><h2>Por loja</h2><p class="sub">Quanto cada cafeteria faturou. Clique numa barra.</p><div class="bars rx" id="lojas" data-xr="anim" data-xl="ANIM · barras crescendo"></div></div>
-    <div class="card"><h2>Por produto</h2><p class="sub">O que mais rende dinheiro.</p><div class="bars rx" id="prods" data-xr="anim" data-xl="ANIM · barras crescendo"></div></div>
-    <div class="card wide"><h2>Dia a dia</h2><p class="sub">Faturamento de cada dia. O dia mais forte está em branco.</p><div class="days rx" id="dias" data-xr="anim" data-xl="ANIM · colunas subindo"></div></div>
-    <div class="card wide"><h2>Forma de pagamento</h2><p class="sub">Como os clientes pagam.</p>
-      <div class="stack rx" id="pag" data-xr="anim" data-xl="ANIM · faixa expandindo"></div><div class="legend" id="pagleg"></div></div>
-  </section>
-
-  <section class="clean" id="limpeza">
-    <h2>O que foi consertado nos dados</h2>
-    <p>O arquivo veio sujo. Antes de somar qualquer coisa, a limpeza abaixo foi feita. Clique em cada item para ver as linhas, com o valor de antes e o de depois.</p>
-    <div class="fix" id="fixes"></div>
-    <div class="recon" id="recon"></div>
-  </section>
-  <footer>Dados limpos dentro deste arquivo · funciona offline · tecla X liga o raio-X</footer>
-</div>
-
-<div class="veil" id="veil"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt">
-  <div class="dh"><div><h3 id="dt"></h3><p id="ds"></p></div><button class="close" id="dclose">Fechar ✕</button></div>
-  <div class="db" id="db"></div>
-</aside>
-<div class="xleg">Raio-X: <i style="background:#697B93"></i>imagem <i style="background:#f472b6"></i>animaçêo em código</div>
-
-<script>
-/* ===== DADOS BRUTOS (CSV original, sujo) ===== */
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Painel de Vendas · 4 cafeterias</title> <style>:root{--bg:#150e0a;--bg2:#1d1410;--card:#251a14;--line:#3a2a20;--cream:#f7ecda;--mut:#b9a58f;--caramel:#f0a842;--caramel2:#ffcf7a;--c1:#f0a842;--c2:#5fd0c0;--c3:#ef7d6b;--c4:#9a8cf0;--ok:#8fd694}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#3b2415 0,transparent 60%),var(--bg);color:var(--cream);line-height:1.4;min-height:100vh;padding-bottom:60px}button{font:inherit;color:inherit;background:0 0;border:0;cursor:pointer;text-align:inherit}button:focus-visible{outline:3px solid var(--caramel2);outline-offset:3px;border-radius:8px}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}header.top{display:flex;align-items:center;gap:14px;padding:18px 0;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;flex:1;min-width:220px}.brand b{font-size:18px;letter-spacing:.3px}.brand small{display:block;color:var(--mut);font-size:13px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--caramel),#b9631f);display:grid;place-items:center;font-size:22px}.xbtn{border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px;color:var(--mut);background:var(--bg2)}.xbtn kbd{font-family:monospace;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px}.xbtn[aria-pressed=true]{background:var(--caramel);color:#1a0f08;border-color:var(--caramel)}.hero{position:relative;overflow:hidden;border-radius:28px;padding:36px 34px;margin-top:6px;background:linear-gradient(135deg,#3a2112 0,#241610 55%,#1b120d 100%);border:1px solid #4a3220;display:grid;grid-template-columns:1fr 240px;gap:20px;align-items:center}.hero::before{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(240,168,66,.35),transparent 65%);animation:glow 6s ease-in-out infinite}@keyframes glow{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.18);opacity:1}}.hero .lbl{color:var(--caramel2);font-size:14px;letter-spacing:2px;text-transform:uppercase;font-weight:600}.big{display:block;font-size:clamp(44px,8.5vw,92px);font-weight:800;letter-spacing:-2px;line-height:1.05;margin:6px 0 10px;background:linear-gradient(180deg,#fff3dc,var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;border-radius:12px}.big:hover{filter:brightness(1.12)}.hint{font-size:13px;color:var(--mut)}.hint u{text-decoration-style:dotted}.resumo{margin-top:16px;font-size:17px;max-width:620px;position:relative}.resumo b{color:var(--caramel2)}.art{position:relative;width:240px;height:220px;justify-self:center}.art svg{width:100%;height:100%}.steam path{fill:none;stroke:#f7ecda;stroke-width:5;stroke-linecap:round;opacity:0;animation:steam 3.2s ease-in-out infinite}.steam path:nth-child(2){animation-delay:.9s}.steam path:nth-child(3){animation-delay:1.8s}@keyframes steam{0%{opacity:0;transform:translateY(14px)}35%{opacity:.7}100%{opacity:0;transform:translateY(-22px)}}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;transition:transform .18s,border-color .18s}.kpi:hover{transform:translateY(-3px);border-color:var(--caramel)}.kpi span{display:block;color:var(--mut);font-size:13px}.kpi strong{display:block;font-size:30px;margin-top:4px;font-variant-numeric:tabular-nums}.kpi em{font-style:normal;font-size:12px;color:var(--caramel2)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}.card.wide{grid-column:1/-1}.card h2{font-size:18px;margin-bottom:2px}.card p.sub{color:var(--mut);font-size:13px;margin-bottom:16px}.bars{display:flex;flex-direction:column;gap:6px;position:relative}.bar{display:grid;grid-template-columns:132px 1fr 96px;align-items:center;gap:10px;padding:6px 8px;border-radius:12px;transition:background .15s}.bar:hover{background:rgba(255,255,255,.06)}.bar .n{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track{height:14px;border-radius:99px;background:#33241b;overflow:hidden}.fill{height:100%;width:0;border-radius:99px;background:var(--col,var(--caramel));transition:width 1.1s cubic-bezier(.2,.8,.2,1)}.go .fill{width:var(--w)}.bar .v{text-align:right;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}.bar .v i{display:block;font-style:normal;font-weight:400;color:var(--mut);font-size:11px}.days{display:flex;align-items:flex-end;gap:6px;height:230px;position:relative;padding-top:8px}.day{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;border-radius:10px;min-width:0}.day:hover{background:rgba(255,255,255,.06)}.day .col{width:78%;max-width:44px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--caramel2),#b9631f);height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}.go .day .col{height:var(--h)}.day.best .col{background:linear-gradient(180deg,#fff,var(--caramel))}.day .val{font-size:10.5px;color:var(--mut);font-variant-numeric:tabular-nums}.day .dn{font-size:11px;color:var(--cream);text-align:center;line-height:1.15}.day .dn small{display:block;color:var(--mut);font-size:10px}.stack{display:flex;height:34px;border-radius:12px;overflow:hidden;gap:3px}.stack button{height:100%;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1);background:var(--col);display:grid;place-items:center;color:#1a0f08;font-weight:700;font-size:13px;min-width:0}.go .stack button{width:var(--w)}.stack button:hover{filter:brightness(1.15)}.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.legend button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:7px 12px;border-radius:99px;font-size:13px}.legend button:hover{border-color:var(--caramel)}.legend i{width:10px;height:10px;border-radius:50%;background:var(--col)}.clean h2{font-size:22px;margin:34px 0 4px}.clean>p{color:var(--mut);margin-bottom:14px;max-width:760px}.fix{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.fix button{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px;transition:border-color .15s,transform .15s}.fix button:hover{border-color:var(--caramel);transform:translateY(-2px)}.fix b{font-size:32px;color:var(--caramel2);display:block}.fix span{font-size:14px;display:block}.fix small{color:var(--mut);font-size:12px;display:block;margin-top:4px}.recon{margin-top:14px;font-size:14px;color:var(--mut);background:var(--bg2);border:1px dashed var(--line);border-radius:14px;padding:12px 16px}.recon b{color:var(--ok)}.veil{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}.veil.on{opacity:1;pointer-events:auto}.drawer{position:fixed;top:0;right:0;height:100%;width:min(780px,100%);background:var(--bg2);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:30;display:flex;flex-direction:column}.drawer.on{transform:none}.dh{padding:20px 22px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}.dh div{flex:1}.dh h3{font-size:20px}.dh p{color:var(--mut);font-size:14px;margin-top:2px}.dh p b{color:var(--caramel2)}.close{border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}.db{overflow:auto;flex:1;padding:0 22px 30px}table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}th{position:sticky;top:0;background:var(--bg2);text-align:left;color:var(--mut);font-weight:600;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:7px 8px;border-bottom:1px solid #2b1f17;white-space:nowrap}td.r,th.r{text-align:right}tr:hover td{background:rgba(255,255,255,.04)}tfoot td{font-weight:700;color:var(--caramel2);border-top:2px solid var(--line);position:sticky;bottom:0;background:var(--bg2)}.old{color:var(--c3);text-decoration:line-through;text-decoration-color:rgba(239,125,107,.5)}.new{color:var(--ok)}code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--mut)}.rx{position:relative}body.xray [data-xr]{outline:2px dashed var(--xc);outline-offset:3px}body.xray [data-xr=img]{--xc:#697B93}body.xray [data-xr=anim]{--xc:#f472b6}body.xray [data-xr]::after{content:attr(data-xl);position:absolute;left:0;top:0;transform:translateY(-100%);font:700 10px/1 ui-monospace,monospace;background:var(--xc);color:#000;padding:3px 6px;border-radius:4px 4px 0 0;z-index:15;pointer-events:none;white-space:nowrap}.xleg{display:none;position:fixed;left:16px;bottom:16px;z-index:40;background:#000c;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:12px}body.xray .xleg{display:block}.xleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 5px 0 10px;vertical-align:middle}footer{color:var(--mut);font-size:12px;text-align:center;margin-top:34px}@media(max-width:860px){.hero{grid-template-columns:1fr;padding:26px 22px}.art{display:none}.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.bar{grid-template-columns:104px 1fr 84px}}@media(max-width:520px){.day .val{display:none}.days{gap:3px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.steam path{opacity:.5}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="wrap"> <header class="top"> <div class="brand"><div class="logo">☕</div><div><b>Painel de Vendas</b><small id="periodo">4 cafeterias</small></div></div> <button class="xbtn" id="xbtn" aria-pressed="false" title="Mostra contornos das imagens e animações">Raio-X<kbd>X</kbd></button> </header> <section class="hero" id="hero"> <div style="position:relative"> <div class="lbl">Faturamento total do período</div> <button class="big rx" id="total" data-xr="anim" data-xl="ANIM · contador subindo" aria-label="Faturamento total, clique para ver todas as linhas">R$ 0,00</button> <div class="hint">👆 <u>Clique no número</u> para ver as linhas que o formam. Vale para tudo na página.</div> <div class="resumo" id="resumo"></div> </div> <div class="art rx" data-xr="img" data-xl="IMG · xícara em SVG"> <svg viewBox="0 0 240 220" aria-hidden="true"> <defs> <linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3dc"/><stop offset="1" stop-color="#e2b676"/></linearGradient> <linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4426"/><stop offset="1" stop-color="#3b1f10"/></linearGradient> </defs> <ellipse cx="116" cy="196" rx="96" ry="14" fill="#000" opacity=".35"/> <ellipse cx="116" cy="186" rx="92" ry="15" fill="#e2b676"/> <ellipse cx="116" cy="183" rx="92" ry="13" fill="url(#gc)"/> <path d="M168 104h18a24 24 0 0 1 0 48h-26" fill="none" stroke="url(#gc)" stroke-width="12" stroke-linecap="round"/> <path d="M46 96h128v42a50 46 0 0 1-50 46h-28a50 46 0 0 1-50-46z" fill="url(#gc)"/> <ellipse cx="110" cy="96" rx="64" ry="13" fill="#caa069"/> <ellipse cx="110" cy="98" rx="57" ry="10" fill="url(#gk)"/> <path d="M84 98q14-6 26 0t26 0" fill="none" stroke="#e9b977" stroke-width="3" stroke-linecap="round" opacity=".8"/> <g class="steam"><path d="M86 76q-12-16 0-30t0-26"/><path d="M112 72q-12-16 0-30t0-26"/><path d="M138 76q-12-16 0-30t0-26"/></g> </svg> </div> </section> <section class="kpis" id="kpis"></section> <section class="grid" id="charts"> <div class="card"><h2>Por loja</h2><p class="sub">Quanto cada cafeteria faturou. Clique numa barra.</p><div class="bars rx" id="lojas" data-xr="anim" data-xl="ANIM · barras crescendo"></div></div> <div class="card"><h2>Por produto</h2><p class="sub">O que mais rende dinheiro.</p><div class="bars rx" id="prods" data-xr="anim" data-xl="ANIM · barras crescendo"></div></div> <div class="card wide"><h2>Dia a dia</h2><p class="sub">Faturamento de cada dia. O dia mais forte está em branco.</p><div class="days rx" id="dias" data-xr="anim" data-xl="ANIM · colunas subindo"></div></div> <div class="card wide"><h2>Forma de pagamento</h2><p class="sub">Como os clientes pagam.</p> <div class="stack rx" id="pag" data-xr="anim" data-xl="ANIM · faixa expandindo"></div><div class="legend" id="pagleg"></div></div> </section> <section class="clean" id="limpeza"> <h2>O que foi consertado nos dados</h2> <p>O arquivo veio sujo. Antes de somar qualquer coisa, a limpeza abaixo foi feita. Clique em cada item para ver as linhas, com o valor de antes e o de depois.</p> <div class="fix" id="fixes"></div> <div class="recon" id="recon"></div> </section> <footer>Dados limpos dentro deste arquivo · funciona offline · tecla X liga o raio-X</footer> </div> <div class="veil" id="veil"></div> <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt"> <div class="dh"><div><h3 id="dt"></h3><p id="ds"></p></div><button class="close" id="dclose">Fechar ✕</button></div> <div class="db" id="db"></div> </aside> <div class="xleg">Raio-X: <i style="background:#697b93"></i>imagem <i style="background:#f472b6"></i>animação em código</div> <script> /* ===== DADOS BRUTOS (CSV original, sujo) ===== */
 const RAW = `pedido,data,loja,produto,qtd,preco,pagamento
 50053,2026-08-06,Beira-Rio,Gelado,4,13.50,cartao
-50082,2026-08-08,Centro,Café em grêo 250g,1,39.90,pix
+50082,2026-08-08,Centro,Café em grão 250g,1,39.90,pix
 50193,2026-08-15,Centro,Espresso,1,6.50,pix
 50042,2026-08-05,Rodoviária,Bolo de fubá,4,9.50,cartao
 50039,2026-08-05,Beira-Rio,Coado,2,8.00,pix
 50177,2026-08-14,Centro,Gelado,4,13.50,pix
 50130,2026-08-10,Alto da Serra,Gelado,4,13.50,dinheiro
-50070,2026-08-07,Beira-Rio,Café em grêo 250g,4,39.90,pix
+50070,2026-08-07,Beira-Rio,Café em grão 250g,4,39.90,pix
 50188,2026-08-14,Alto da Serra,Coado,1,8.00,pix
 50187,2026-08-14,Alto da Serra,Gelado,3,13.50,cartao
 50119,2026-08-10,Centro,Cappuccino,3,11.00,pix
 50020,2026-08-04,Beira-Rio,Latte,2,12.00,pix
 50207,2026-08-15,Alto da Serra,Latte,1,12.00,pix
 50114,2026-08-09,Alto da Serra,Gelado,4,13.50,dinheiro
-50146,2026-08-11,Alto da Serra,Pêo de queijo,2,7.00,cartao
+50146,2026-08-11,Alto da Serra,Pão de queijo,2,7.00,cartao
 50201,2026-08-15,Rodoviária,Cappuccino,3,11.00,pix
 50021,2026-08-04,Beira-Rio,Cappuccino,4,R$ 11.00,dinheiro
 50169,2026-08-13,Rodoviária,Cappuccino,2,11.00,cartao
 50026,2026-08-04,RODOVIÁRIA,Latte,3,12.00,cartao
 50091,2026-08-08,Rodoviária,Gelado,2,13.50,dinheiro
-50139,2026-08-11,Rodoviária,Café em grêo 250g,1,39.90,cartao
+50139,2026-08-11,Rodoviária,Café em grão 250g,1,39.90,cartao
 50058,2026-08-06,Rodoviária,Espresso,1,R$ 6.50,pix
-50190,2026-08-15,Centro,Café em grêo 250g,2,39.90,dinheiro
-50135,2026-08-11,Centro,Pêo de queijo,1,7.00,cartao
-50154,2026-08-12,Beira-Rio,Pêo de queijo,1,7.00,dinheiro
+50190,2026-08-15,Centro,Café em grão 250g,2,39.90,dinheiro
+50135,2026-08-11,Centro,Pão de queijo,1,7.00,cartao
+50154,2026-08-12,Beira-Rio,Pão de queijo,1,7.00,dinheiro
 50079,2026-08-08,Centro,Espresso,3,6.50,cartao
 50045,2026-08-05,Alto da Serra,Bolo de fubá,2,9.50,dinheiro
 50129,10/08/2026,Alto da Serra,Bolo de fubá,2,9.50,cartao
 50024,2026-08-04,Rodoviária,Gelado,1,13.50,pix
 50141,2026-08-11,Rodoviária,Gelado,4,13.50,pix
 50003,2026-08-03,Centro,Latte,4,12.00,pix
-50199,2026-08-15,Beira-Rio,Pêo de queijo,2,7.00,cartao
+50199,2026-08-15,Beira-Rio,Pão de queijo,2,7.00,cartao
 50223,16/08/2026,Alto da Serra,Espresso,1,6.50,cartao
 50075,2026-08-07,Alto da Serra,Espresso,3,6.50,cartao
 50069,2026-08-07,Beira-Rio,Gelado,4,13.50,dinheiro
-50146,2026-08-11,Alto da Serra,Pêo de queijo,2,7.00,cartao
+50146,2026-08-11,Alto da Serra,Pão de queijo,2,7.00,cartao
 50106,2026-08-09,Rodoviária,Gelado,2,13.50,pix
 50208,2026-08-15,Alto da Serra,Coado,3,8.00,pix
 50049,2026-08-06,Centro,Cappuccino,3,11.00,cartao
@@ -263,9 +74,9 @@ const RAW = `pedido,data,loja,produto,qtd,preco,pagamento
 50087,2026-08-08,Beira-Rio,Espresso,3,6.50,pix
 50124,2026-08-10,Rodoviária,Gelado,2,13.50,cartao
 50076,7 ago 2026,Alto da Serra,Latte,2,12.00,pix
-50040,2026-08-05,Beira-Rio,Café em grêo 250g,3,39.90,cartao
-50145,2026-08-11,Alto da Serra,Café em grêo 250g,3,39.90,pix
-50066,2026-08-07,Centro,Pêo de queijo,2,7.00,cartao
+50040,2026-08-05,Beira-Rio,Café em grão 250g,3,39.90,cartao
+50145,2026-08-11,Alto da Serra,Café em grão 250g,3,39.90,pix
+50066,2026-08-07,Centro,Pão de queijo,2,7.00,cartao
 50183,14 ago 2026,Beira-Rio,Bolo de fubá,4,9.50,pix
 50152,2026-08-12,Beira-Rio,Coado,1,8.00,pix
 50035,2026-08-05,Centro,Bolo de fubá,3,9.50,dinheiro
@@ -274,38 +85,38 @@ const RAW = `pedido,data,loja,produto,qtd,preco,pagamento
 50057,2026-08-06,Rodoviária,Latte,2,12.00,pix
 50068,2026-08-07,Beira-Rio,Latte,3,12.00,dinheiro
 50097,2026-08-09,Centro,Latte,1,12.00,pix
-50174,2026-08-13,Alto da Serra,Café em grêo 250g,4,39.90,pix
+50174,2026-08-13,Alto da Serra,Café em grão 250g,4,39.90,pix
 50088,08/08/2026,Beira-Rio,Coado,3,8.00,pix
 50202,2026-08-15,Rodoviária,Espresso,1,6.50,cartao
 50148,2026-08-12,Centro,Gelado,3,13.50,pix
 50110,2026-08-09,Rodoviária,Coado,1,8.00,pix
 50162,2026-08-13,Centro,Cappuccino,3,11.00,pix
-50134,2026-08-11,Centro,Pêo de queijo,4,7.00,cartao
-50204,2026-08-15,Alto da Serra,Café em grêo 250g,1,39.90,cartao
+50134,2026-08-11,Centro,Pão de queijo,4,7.00,cartao
+50204,2026-08-15,Alto da Serra,Café em grão 250g,1,39.90,cartao
 50072,2026-08-07,Rodoviária,Latte,2,12.00,pix
-50167,13/08/2026,Beira-Rio,Café em grêo 250g,1,39.90,pix
+50167,13/08/2026,Beira-Rio,Café em grão 250g,1,39.90,pix
 50203,2026-08-15,Rodoviária,Latte,4,12.00,pix
 50016,2026-08-04,Centro,Bolo de fubá,3,9.50,pix
 50136,2026-08-11,Beira-Rio,Latte,2,12.00,pix
-50173,2026-08-13,Alto da Serra,Café em grêo 250g,1,39.90,dinheiro
+50173,2026-08-13,Alto da Serra,Café em grão 250g,1,39.90,dinheiro
 50021,2026-08-04,Beira-Rio,Cappuccino,4,R$ 11.00,dinheiro
 50150,2026-08-12,Centro,Gelado,2,R$ 13.50,cartao
-50090,2026-08-08,Rodoviária,Pêo de queijo,4,7.00,pix
+50090,2026-08-08,Rodoviária,Pão de queijo,4,7.00,pix
 50116,2026-08-10,Centro,Espresso,1,6.50,cartao
-50120,2026-08-10,Beira-Rio,Pêo de queijo,3,7.00,cartao
-50093,2026-08-08,Alto da Serra,Pêo de queijo,4,7.00,pix
-50115,2026-08-10,Centro,Pêo de queijo,3,7.00,pix
-50103,2026-08-09,Beira-Rio,Café em grêo 250g,2,39.90,cartao
+50120,2026-08-10,Beira-Rio,Pão de queijo,3,7.00,cartao
+50093,2026-08-08,Alto da Serra,Pão de queijo,4,7.00,pix
+50115,2026-08-10,Centro,Pão de queijo,3,7.00,pix
+50103,2026-08-09,Beira-Rio,Café em grão 250g,2,39.90,cartao
 50191,15 ago 2026,Centro,Bolo de fubá,4,9.50,cartao
 50099,2026-08-09,Centro,Latte,3,12.00,cartao
 50019,4 ago 2026,Centro,Gelado,2,13.50,pix
-50031,2026-08-05,Centro,Pêo de queijo,3,7.00,pix
+50031,2026-08-05,Centro,Pão de queijo,3,7.00,pix
 50107,2026-08-09,Rodoviária,Coado,4,8.00,pix
 50059,2026-08-06,Rodoviária,Bolo de fubá,3,9.50,cartao
-50161,2026-08-13,Centro,Pêo de queijo,4,7.00,pix
+50161,2026-08-13,Centro,Pão de queijo,4,7.00,pix
 50175,2026-08-13,Alto da Serra,Espresso,3,6.50,pix
 50019,4 ago 2026,Centro,Gelado,2,13.50,pix
-50164,13 ago 2026,Centro,Café em grêo 250g,1,39.90,cartao
+50164,13 ago 2026,Centro,Café em grão 250g,1,39.90,cartao
 50176,2026-08-14,Centro,Coado,4,8.00,pix
 50008,3 ago 2026,Beira-Rio,Bolo de fubá,1,9.50,cartao
 50221,16 ago 2026,Rodoviária,Latte,4,12.00,pix
@@ -314,25 +125,25 @@ const RAW = `pedido,data,loja,produto,qtd,preco,pagamento
 50030,2026-08-04,Alto da Serra,Gelado,2,R$ 13.50,pix
 50216,16/08/2026,Beira-Rio,Espresso,4,6.50,cartao
 50013,2026-08-03,Alto da Serra,Latte,1,12.00,pix
-50073,2026-08-07,Rodoviária,Café em grêo 250g,4,39.90,cartao
+50073,2026-08-07,Rodoviária,Café em grão 250g,4,39.90,cartao
 50038,2026-08-05,Beira-Rio,Cappuccino,4,11.00,pix
-50215,2026-08-16,Beira-Rio,Café em grêo 250g,1,39.90,dinheiro
+50215,2026-08-16,Beira-Rio,Café em grão 250g,1,39.90,dinheiro
 50017,2026-08-04,Centro,Cappuccino,4,11.00,pix
 50163,2026-08-13,Centro,Espresso,3,6.50,cartao
 50056,2026-08-06,Beira-Rio,Latte,2,12.00,pix
-50184,14 ago 2026,Beira-Rio,Pêo de queijo,4,7.00,pix
+50184,14 ago 2026,Beira-Rio,Pão de queijo,4,7.00,pix
 50213,2026-08-16,Centro,Gelado,3,13.50,cartao
 50012,2026-08-03,Alto da Serra,Coado,1,8.00,pix
-50077,2026-08-07,Alto da Serra,Pêo de queijo,1,7.00,cartao
+50077,2026-08-07,Alto da Serra,Pão de queijo,1,7.00,cartao
 50158,2026-08-12,Alto da Serra,Latte,3,12.00,pix
 50065,2026-08-07,Centro,Espresso,3,6.50,cartao
-50100,09/08/2026,Centro,Café em grêo 250g,4,39.90,pix
+50100,09/08/2026,Centro,Café em grão 250g,4,39.90,pix
 50027,2026-08-04,Rodoviária,Cappuccino,1,11.00,cartao
-50205,15/08/2026,Alto da Serra,Pêo de queijo,1,7.00,cartao
-50029,2026-08-04,Alto da Serra,Pêo de queijo,4,7.00,pix
-50197,2026-08-15,beira-rio ,Café em grêo 250g,1,39.90,pix
+50205,15/08/2026,Alto da Serra,Pão de queijo,1,7.00,cartao
+50029,2026-08-04,Alto da Serra,Pão de queijo,4,7.00,pix
+50197,2026-08-15,beira-rio ,Café em grão 250g,1,39.90,pix
 50004,2026-08-03,Centro,Bolo de fubá,2,9.50,dinheiro
-50206,2026-08-15,ALTO DA SERRA,Café em grêo 250g,2,39.90,pix
+50206,2026-08-15,ALTO DA SERRA,Café em grão 250g,2,39.90,pix
 50149,2026-08-12,Centro,Latte,4,12.00,pix
 50125,2026-08-10,Rodoviária,Latte,1,12.00,pix
 50032,2026-08-05,Centro,Bolo de fubá,4,9.50,pix
@@ -344,9 +155,9 @@ const RAW = `pedido,data,loja,produto,qtd,preco,pagamento
 50007,2026-08-03,Beira-Rio,Coado,3,"8,00",cartao
 50179,2026-08-14,Centro,Gelado,1,13.50,cartao
 50144,2026-08-11,Alto da Serra,Espresso,4,6.50,cartao
-50015,2026-08-04,centro ,Pêo de queijo,1,7.00,cartao
+50015,2026-08-04,centro ,Pão de queijo,1,7.00,cartao
 50078,2026-08-08,Centro,Bolo de fubá,1,9.50,cartao
-50014,2026-08-03,Alto da Serra,Café em grêo 250g,4,39.90,pix
+50014,2026-08-03,Alto da Serra,Café em grão 250g,4,39.90,pix
 50156,2026-08-12,Rodoviária,Cappuccino,4,11.00,cartao
 50211,2026-08-16,Centro,Bolo de fubá,2,9.50,pix
 50155,2026-08-12,Rodoviária,Latte,2,12.00,dinheiro
@@ -358,22 +169,22 @@ const RAW = `pedido,data,loja,produto,qtd,preco,pagamento
 50165,2026-08-13,centro ,Latte,4,"12,00",pix
 50123,2026-08-10,Beira-Rio,Coado,1,8.00,cartao
 50098,2026-08-09,Centro,Espresso,4,6.50,cartao
-50180,2026-08-14,Centro,Café em grêo 250g,4,39.90,pix
+50180,2026-08-14,Centro,Café em grão 250g,4,39.90,pix
 50157,2026-08-12,Alto da Serra,Cappuccino,2,11.00,cartao
 50166,13 ago 2026,Beira-Rio,Bolo de fubá,4,9.50,pix
-50122,2026-08-10,Beira-Rio,Café em grêo 250g,1,39.90,pix
-50102,2026-08-09,Beira-Rio,Pêo de queijo,1,7.00,cartao
+50122,2026-08-10,Beira-Rio,Café em grão 250g,1,39.90,pix
+50102,2026-08-09,Beira-Rio,Pão de queijo,1,7.00,cartao
 50214,2026-08-16,Centro,Espresso,1,6.50,pix
 50171,2026-08-13,Rodoviária,Coado,1,8.00,pix
 50151,2026-08-12,Centro,Cappuccino,3,11.00,cartao
 50117,2026-08-10,Centro,Gelado,2,13.50,pix
 50147,2026-08-12,Centro,Espresso,1,6.50,pix
-50109,2026-08-09,Rodoviária,Café em grêo 250g,4,39.90,pix
+50109,2026-08-09,Rodoviária,Café em grão 250g,4,39.90,pix
 50050,2026-08-06,Centro,Cappuccino,2,11.00,pix
-50159,2026-08-12,Alto da Serra,Café em grêo 250g,2,39.90,pix
+50159,2026-08-12,Alto da Serra,Café em grão 250g,2,39.90,pix
 50025,2026-08-04,Rodoviária,Coado,1,8.00,pix
-50064,2026-08-07,Centro,Café em grêo 250g,2,39.90,pix
-50033,05/08/2026,Centro,Café em grêo 250g,1,39.90,cartao
+50064,2026-08-07,Centro,Café em grão 250g,2,39.90,pix
+50033,05/08/2026,Centro,Café em grão 250g,1,39.90,cartao
 50006,03/08/2026,Beira-Rio,Espresso,4,6.50,pix
 50172,2026-08-13,Rodoviária,Coado,4,8.00,pix
 50060,2026-08-06,Rodoviária,Espresso,4,6.50,cartao
@@ -381,18 +192,18 @@ const RAW = `pedido,data,loja,produto,qtd,preco,pagamento
 50185,2026-08-14,Rodoviária,Espresso,4,6.50,cartao
 50212,2026-08-16,Centro,Latte,1,12.00,cartao
 50210,2026-08-16,Centro,Espresso,1,R$ 6.50,pix
-50132,2026-08-11,Centro,Café em grêo 250g,3,39.90,dinheiro
+50132,2026-08-11,Centro,Café em grão 250g,3,39.90,dinheiro
 50126,2026-08-10,Rodoviária,Cappuccino,3,11.00,pix
 50061,2026-08-06,Alto da Serra,Latte,1,12.00,pix
 50133,2026-08-11,Centro,Espresso,1,6.50,dinheiro
 50044,2026-08-05,Rodoviária,Coado,2,8.00,cartao
-50080,2026-08-08,Centro,Café em grêo 250g,4,39.90,dinheiro
-50112,2026-08-09,Alto da Serra,Pêo de queijo,3,7.00,pix
-50018,2026-08-04,Centro,Pêo de queijo,3,7.00,dinheiro
+50080,2026-08-08,Centro,Café em grão 250g,4,39.90,dinheiro
+50112,2026-08-09,Alto da Serra,Pão de queijo,3,7.00,pix
+50018,2026-08-04,Centro,Pão de queijo,3,7.00,dinheiro
 50118,2026-08-10,Centro,Cappuccino,4,11.00,pix
 50002,2026-08-03,Centro,Cappuccino,3,11.00,pix
 50131,2026-08-11,Centro,Cappuccino,1,11.00,cartao
-50195,2026-08-15,Beira-Rio,Pêo de queijo,3,7.00,cartao
+50195,2026-08-15,Beira-Rio,Pão de queijo,3,7.00,cartao
 50052,2026-08-06,Centro,Gelado,1,13.50,cartao
 50168,2026-08-13,Beira-Rio,Coado,4,"8,00",pix
 50096,2026-08-09,Centro,Cappuccino,1,11.00,cartao
@@ -401,9 +212,9 @@ const RAW = `pedido,data,loja,produto,qtd,preco,pagamento
 50092,2026-08-08,Rodoviária,Coado,2,8.00,cartao
 50051,2026-08-06,Centro,Bolo de fubá,4,9.50,pix
 50001,2026-08-03,Centro,Espresso,3,6.50,cartao
-50128,2026-08-10,Alto da Serra,Café em grêo 250g,2,39.90,cartao
-50160,2026-08-12,Alto da Serra,Café em grêo 250g,2,39.90,cartao
-50218,2026-08-16,Beira-Rio,Pêo de queijo,2,7.00,pix
+50128,2026-08-10,Alto da Serra,Café em grão 250g,2,39.90,cartao
+50160,2026-08-12,Alto da Serra,Café em grão 250g,2,39.90,cartao
+50218,2026-08-16,Beira-Rio,Pão de queijo,2,7.00,pix
 50170,2026-08-13,Rodoviária,Cappuccino,2,11.00,pix
 50104,2026-08-09, Beira-Rio,Espresso,4,6.50,pix
 50037,2026-08-05,Beira-Rio,Bolo de fubá,1,9.50,pix
@@ -415,11 +226,11 @@ const RAW = `pedido,data,loja,produto,qtd,preco,pagamento
 50113,2026-08-09,Alto da Serra,Espresso,3,6.50,cartao
 50121,2026-08-10,Beira-Rio,Bolo de fubá,1,9.50,cartao
 50042,2026-08-05,Rodoviária,Bolo de fubá,4,9.50,cartao
-50036,2026-08-05,Beira-Rio,Café em grêo 250g,2,39.90,pix
+50036,2026-08-05,Beira-Rio,Café em grão 250g,2,39.90,pix
 50219,2026-08-16,Rodoviária,Latte,2,12.00,cartao
 50023,2026-08-04,Beira-Rio,Coado,1,8.00,pix
-50041,2026-08-05,Beira-Rio,Café em grêo 250g,1,39.90,cartao
-50083,2026-08-08,Centro,Pêo de queijo,1,7.00,cartao
+50041,2026-08-05,Beira-Rio,Café em grão 250g,1,39.90,cartao
+50083,2026-08-08,Centro,Pão de queijo,1,7.00,cartao
 50095,2026-08-08,Alto da Serra,Gelado,2,13.50,pix
 50187,2026-08-14,Alto da Serra,Gelado,3,13.50,cartao
 50105,2026-08-09,Beira-Rio,Coado,4,8.00,cartao
@@ -427,12 +238,12 @@ const RAW = `pedido,data,loja,produto,qtd,preco,pagamento
 50153,2026-08-12,Beira-Rio,Bolo de fubá,2,9.50,cartao
 50142,2026-08-11,Rodoviária,Coado,3,8.00,cartao
 50194,2026-08-15,Centro,Cappuccino,2,11.00,cartao
-50034,2026-08-05,Centro,Pêo de queijo,3,7.00,pix
+50034,2026-08-05,Centro,Pão de queijo,3,7.00,pix
 50067,2026-08-07,Beira-Rio,Coado,4,8.00,cartao
 50178,2026-08-14,Centro,Gelado,4,"13,50",cartao
 50186,2026-08-14,Alto da Serra,Latte,4,12.00,cartao
-50189,2026-08-15,Centro,Café em grêo 250g,4,39.90,pix
-50028,2026-08-04,Alto da Serra,Café em grêo 250g,4,39.90,cartao
+50189,2026-08-15,Centro,Café em grão 250g,4,39.90,pix
+50028,2026-08-04,Alto da Serra,Café em grão 250g,4,39.90,cartao
 50137,2026-08-11,Beira-Rio,Espresso,1,6.50,dinheiro
 50071,2026-08-07,beira-rio ,Espresso,4,6.50,cartao
 50138,2026-08-11,Beira-Rio,Cappuccino,2,11.00,dinheiro
@@ -440,7 +251,7 @@ const RAW = `pedido,data,loja,produto,qtd,preco,pagamento
 50043,2026-08-05,Rodoviária,Latte,4,12.00,cartao
 50182,2026-08-14,Beira-Rio,Espresso,1,6.50,dinheiro
 50196,2026-08-15,Beira-Rio,Espresso,4,6.50,pix
-50010,2026-08-03,Rodoviária,Café em grêo 250g,1,39.90,pix
+50010,2026-08-03,Rodoviária,Café em grão 250g,1,39.90,pix
 50111,2026-08-09,Alto da Serra,Bolo de fubá,1,9.50,dinheiro
 50074,2026-08-07,Alto da Serra,Coado,4,8.00,dinheiro
 50086,2026-08-08,Beira-Rio,Cappuccino,2,11.00,pix
@@ -448,7 +259,7 @@ const RAW = `pedido,data,loja,produto,qtd,preco,pagamento
 50094,2026-08-08,Alto da Serra,Bolo de fubá,2,9.50,pix
 50046,2026-08-05,Alto da Serra,Latte,3,12.00,cartao
 50011,2026-08-03,Rodoviária,Bolo de fubá,1,9.50,cartao
-50200,2026-08-15,Rodoviária,Café em grêo 250g,3,39.90,cartao
+50200,2026-08-15,Rodoviária,Café em grão 250g,3,39.90,cartao
 90002,2026-08-06,Centro,TESTE - NAO CONTAR,99,1.00,pix
 90001,2026-10-26,Centro,TESTE - NAO CONTAR,99,1.00,pix`;
 
@@ -456,7 +267,7 @@ const RAW = `pedido,data,loja,produto,qtd,preco,pagamento
 //CLEAN-START
 const MESES={jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:10,nov:11,dez:12};
 const LOJAS={'centro':'Centro','beira-rio':'Beira-Rio','rodoviaria':'Rodoviária','alto da serra':'Alto da Serra'};
-const PAGS={cartao:'Cartêo',pix:'Pix',dinheiro:'Dinheiro'};
+const PAGS={cartao:'Cartão',pix:'Pix',dinheiro:'Dinheiro'};
 const semAcento=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function parseCSV(t){
   const rows=[];let row=[],f='',q=false;
@@ -660,7 +471,45 @@ $('xbtn').onclick=()=>xray(!document.body.classList.contains('xray'));
 addEventListener('keydown',e=>{
   if(e.key==='Escape')fechar();
   if((e.key==='x'||e.key==='X')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)xray(!document.body.classList.contains('xray'));
-});
-</script>
-</body>
-</html>
+}); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>
