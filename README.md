@@ -72,4 +72,4 @@ exemplos/chat-sonnet/                       teste real no modo chat
 guia/                                       landing + guia PT/EN/ES
 ```
 
-Licença MIT. Parte do ecossistema [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-sete-provas-ia).
+Licença MIT. Parte do ecossistema [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-sete-provas-ia/).
